@@ -1,0 +1,2895 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>钢结构防腐涂层厚度现场测试原始记录表（JSYP03006 · 0.1μm）</title>
+  <style>
+    :root {
+      --desk: #DCE2E6;
+      --bar: #1A2B36;
+      --paper: #FFFFFF;
+      --ink: #11181F;
+      --muted: #51606C;
+      --steel: #2C5364;
+      --steel-soft: #E5EFF3;
+      --ok: #1D7A4C;
+      --ok-soft: #E6F4EC;
+      --signal: #C9382B;
+      --signal-soft: #FCECEB;
+      --border: #1C252C;
+      --ui-border: #C3CDD4;
+      --font-doc: "SimSun", "Songti SC", "STSong", "NSimSun", serif;
+      --font-ui: "Microsoft YaHei", "PingFang SC", "DengXian", system-ui, -apple-system, sans-serif;
+      --font-num: "JetBrains Mono", "Consolas", "SFMono-Regular", ui-monospace, monospace;
+      --tabbar-h: 62px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--desk);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      line-height: 1.45;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, select, input { touch-action: manipulation; }
+
+    /* ========== Top Utility Bar ========== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bar);
+      color: #F2F5F7;
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid #0F1A22;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .topbar-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-code {
+      font-family: var(--font-num);
+      font-size: 11.5px;
+      color: #A8C0CC;
+      background: rgba(255,255,255,0.10);
+      padding: 2px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .topbar-prec {
+      font-family: var(--font-num);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #7CE8AF;
+      background: rgba(29, 122, 76, 0.32);
+      border: 1px solid rgba(124, 232, 175, 0.38);
+      padding: 2px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .mobile-top-actions {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255,255,255,0.08);
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      color: #D9E4EA;
+    }
+    .ctrl-group select {
+      background: #253B49;
+      color: #FFFFFF;
+      border: 1px solid #446275;
+      border-radius: 3px;
+      padding: 2px 6px;
+      font-size: 12px;
+      font-family: var(--font-ui);
+      cursor: pointer;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid #446275;
+      background: #263E4D;
+      color: #F4F8FA;
+      padding: 6px 11px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-family: var(--font-ui);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #335366; }
+    .btn-primary { background: #1D7A4C; border-color: #1D7A4C; font-weight: 600; }
+    .btn-primary:hover { background: #16623C; }
+    .btn-danger { background: #532629; border-color: #8C3B3E; color: #FFD9D6; }
+    .btn-danger:hover { background: #742B2F; }
+
+    /* Settings Drawer (Mobile / Compact Overlay) */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 31, 0.45);
+      z-index: 80;
+    }
+    .drawer-backdrop.open { display: block; }
+    .settings-drawer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      background: #FFFFFF;
+      border-radius: 14px 14px 0 0;
+      padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
+      box-shadow: 0 -8px 28px rgba(0,0,0,0.22);
+      transform: translateY(105%);
+      transition: transform 0.22s ease;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .settings-drawer.open { transform: translateY(0); }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #DCE4E9;
+    }
+    .drawer-head h3 { font-size: 16px; color: var(--ink); }
+    .drawer-field {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #EEF2F5;
+      font-size: 14px;
+    }
+    .drawer-field select {
+      border: 1px solid #B8C4CC;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 13.5px;
+      background: #F6F9FA;
+      color: var(--ink);
+      max-width: 60%;
+    }
+    .drawer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .drawer-actions button {
+      min-height: 44px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* ========== Desktop Two-Column Layout ========== */
+    .workspace {
+      max-width: 1620px;
+      margin: 0 auto;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: minmax(680px, 1.48fr) minmax(390px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    /* Official A4 Record Sheet */
+    .sheet-scroll { width: 100%; }
+    .sheet-wrap {
+      background: var(--paper);
+      border: 1px solid #AEB9C0;
+      box-shadow: 0 10px 26px rgba(17, 24, 31, 0.10);
+      padding: 24px 30px 28px;
+      font-family: var(--font-doc);
+      color: var(--ink);
+    }
+    .sheet-page-num {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .sheet-page-num input {
+      width: 30px;
+      text-align: center;
+      border: none;
+      border-bottom: 1px solid #666;
+      font-family: var(--font-num);
+      font-size: 13px;
+      background: transparent;
+      outline: none;
+    }
+    .sheet-title-row {
+      display: grid;
+      grid-template-columns: 88px 1fr 88px;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+    .sheet-title {
+      grid-column: 2;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .sheet-form-code {
+      grid-column: 3;
+      text-align: right;
+      font-family: "Times New Roman", serif;
+      font-size: 15px;
+    }
+    .sheet-rec-no {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .sheet-rec-no input {
+      width: 185px;
+      border: none;
+      border-bottom: 1px solid #8896A0;
+      font-family: var(--font-num);
+      font-size: 13.5px;
+      padding: 1px 4px;
+      background: transparent;
+      outline: none;
+    }
+    .sheet-rec-no input:focus { border-bottom-color: var(--steel); background: var(--steel-soft); }
+    .sheet-org-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 13.5px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .inline-edit { display: inline-flex; align-items: baseline; gap: 2px; }
+    .inline-edit input {
+      border: none;
+      border-bottom: 1px dashed transparent;
+      font-family: inherit;
+      font-size: inherit;
+      color: var(--ink);
+      background: transparent;
+      padding: 1px 3px;
+      outline: none;
+    }
+    .inline-edit input:focus { border-bottom-color: var(--steel); background: var(--steel-soft); }
+
+    .record-frame { border: 1.5px solid var(--border); }
+    table.record-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      border: none;
+      font-size: 13.5px;
+    }
+    table.record-table + table.record-table { border-top: 1px solid var(--border); }
+    table.record-table th,
+    table.record-table td {
+      border: 1px solid var(--border);
+      padding: 5px 5px;
+      text-align: center;
+      vertical-align: middle;
+      position: relative;
+    }
+    table.record-table tr:first-child > td,
+    table.record-table tr:first-child > th { border-top: none; }
+    table.record-table tr:last-child > td,
+    table.record-table tr:last-child > th { border-bottom: none; }
+    table.record-table tr > td:first-child,
+    table.record-table tr > th:first-child { border-left: none; }
+    table.record-table tr > td:last-child,
+    table.record-table tr > th:last-child { border-right: none; }
+    table.record-table td.lbl,
+    table.record-table th.lbl { font-weight: 400; background: #FAFCFB; }
+    table.record-table td.left { text-align: left; padding: 5px 8px; }
+    .judge-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 8px;
+      padding-left: 4px;
+      white-space: nowrap;
+    }
+    .judge-stack .chk-wrap { margin-right: 0; white-space: nowrap; }
+
+    .cell-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: var(--font-doc);
+      font-size: 13.5px;
+      color: var(--ink);
+      padding: 3px 4px;
+      outline: none;
+      text-align: left;
+    }
+    .cell-input:focus { background: var(--steel-soft); box-shadow: inset 0 0 0 1.5px var(--steel); }
+    .num-input {
+      width: 100%;
+      height: 30px;
+      border: none;
+      background: transparent;
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: center;
+      outline: none;
+      border-radius: 2px;
+    }
+    .num-input::placeholder { color: #C2CDD4; font-weight: 400; font-size: 12px; }
+    .num-input:hover { background: #F0F5F7; }
+    .num-input:focus, td.active-cell .num-input { background: #DCECF3; box-shadow: inset 0 0 0 2px var(--steel); }
+    td.active-cell { background: #DCECF3 !important; }
+    td.has-value:not(.active-cell) { background: #F6FBF8; }
+    td.warn-cell { background: var(--signal-soft) !important; }
+    td.warn-cell .num-input { color: var(--signal); }
+
+    .calc-cell {
+      background: #EEF4F7;
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--steel);
+      user-select: all;
+    }
+    .calc-cell.empty { color: #A6B4BE; font-weight: 400; }
+    .result-cell {
+      background: #E4F2EB;
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ok);
+    }
+    .result-cell.empty { color: #A6B4BE; font-size: 14px; font-weight: 400; background: #F5F8F7; }
+    .result-cell.fail { background: var(--signal-soft); color: var(--signal); }
+    .result-sub {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .chk-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      user-select: none;
+      margin-right: 10px;
+    }
+    .chk-wrap input[type="checkbox"] { width: 14px; height: 14px; accent-color: var(--steel); cursor: pointer; }
+    .sb-input {
+      width: 74px;
+      border: none;
+      border-bottom: 1px solid #7E8D98;
+      font-family: var(--font-num);
+      font-size: 13px;
+      padding: 0 3px;
+      background: transparent;
+      outline: none;
+      text-align: center;
+    }
+    .sb-input:focus { border-bottom-color: var(--steel); background: var(--steel-soft); }
+    .point-lbl { cursor: pointer; background: #FAFCFB; }
+    .point-lbl:hover { background: var(--steel-soft); color: var(--steel); }
+    .point-lbl.active-pt { background: var(--steel) !important; color: #FFFFFF !important; font-weight: 700; }
+    .part-cell { padding: 4px !important; vertical-align: middle; }
+    .part-textarea {
+      width: 100%;
+      min-height: 76px;
+      border: none;
+      resize: none;
+      background: transparent;
+      font-family: var(--font-doc);
+      font-size: 13.5px;
+      text-align: center;
+      color: var(--ink);
+      outline: none;
+      padding: 5px 4px;
+      line-height: 1.4;
+    }
+    .part-textarea:focus { background: var(--steel-soft); }
+    .part-badge {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: var(--steel-soft);
+      color: var(--steel);
+      margin-top: 3px;
+      cursor: pointer;
+      border: 1px solid #BCD1DC;
+    }
+    .part-badge.is-active { background: var(--steel); color: #FFFFFF; border-color: var(--steel); }
+    .cal-hint { display: block; font-family: var(--font-ui); font-size: 11px; margin-top: 2px; line-height: 1.25; }
+    .cal-hint.pass { color: var(--ok); }
+    .cal-hint.fail { color: var(--signal); font-weight: 600; }
+
+    .sheet-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1.6fr;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 4px 2px 0;
+      font-size: 13.5px;
+    }
+    .sig-field { display: flex; align-items: baseline; gap: 4px; min-width: 0; }
+    .sig-field span { white-space: nowrap; flex-shrink: 0; }
+    .sig-field input {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #8896A0;
+      font-family: var(--font-doc);
+      font-size: 13.5px;
+      padding: 1px 3px;
+      background: transparent;
+      outline: none;
+    }
+    .sheet-group-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--ui-border);
+      font-family: var(--font-ui);
+    }
+
+    /* ========== Right Interactive Console ========== */
+    .console-panel {
+      position: sticky;
+      top: 62px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .panel-box {
+      background: #FFFFFF;
+      border: 1px solid #B8C4CC;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(17, 24, 31, 0.06);
+      overflow: hidden;
+    }
+    .panel-head {
+      background: #EDF2F5;
+      border-bottom: 1px solid #CFD9E0;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .panel-head h2 { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .panel-body { padding: 12px; }
+
+    .group-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .gtab {
+      border: 1px solid #B5C4CD;
+      background: #F4F7F9;
+      color: var(--ink);
+      padding: 6px 11px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-family: var(--font-ui);
+      cursor: pointer;
+      min-height: 34px;
+    }
+    .gtab.active { background: var(--steel); color: #FFFFFF; border-color: var(--steel); font-weight: 600; }
+    .gtab-add {
+      border: 1px dashed #7D98A8;
+      background: #FFFFFF;
+      color: var(--steel);
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 34px;
+    }
+
+    .specimen-stage {
+      background: #F4F7F8;
+      border: 1px solid #CFD9DF;
+      border-radius: 5px;
+      padding: 8px;
+    }
+    .specimen-stage svg { width: 100%; height: auto; display: block; }
+    .pt-zone, .pos-node { cursor: pointer; }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 7px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 4px; }
+    .leg-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+    /* Active Point 3-Slot Summary Chips (Great on Mobile & Desktop) */
+    .point-chips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) 1.05fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .pchip {
+      background: #F4F7F9;
+      border: 1.5px solid #C8D4DC;
+      border-radius: 6px;
+      padding: 6px 4px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .pchip.active {
+      background: #FCECEB;
+      border-color: var(--signal);
+    }
+    .pchip.filled:not(.active) {
+      background: #EEF7F2;
+      border-color: #9ED0B5;
+    }
+    .pchip.summary {
+      background: #E8F0F4;
+      border-color: #AEC4D0;
+      cursor: default;
+    }
+    .pchip.result-chip {
+      background: #E2F2E9;
+      border-color: #8AC8A6;
+      cursor: default;
+    }
+    .pchip-lbl { font-size: 11px; color: var(--muted); display: block; }
+    .pchip.active .pchip-lbl { color: var(--signal); font-weight: 700; }
+    .pchip-val {
+      font-family: var(--font-num);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      display: block;
+      margin-top: 1px;
+    }
+    .pchip.result-chip .pchip-val { color: var(--ok); font-size: 17px; }
+
+    /* Live LCD & Quick Entry */
+    .lcd-strip {
+      display: grid;
+      grid-template-columns: 146px 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+    .lcd-screen {
+      background: #D5E4DC;
+      border: 2.5px solid #22303B;
+      border-radius: 6px;
+      padding: 7px 9px;
+      text-align: right;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.12);
+    }
+    .lcd-meta {
+      font-family: var(--font-num);
+      font-size: 10.5px;
+      color: #2C4137;
+      text-align: left;
+      margin-bottom: 1px;
+    }
+    .lcd-val {
+      font-family: var(--font-num);
+      font-size: 27px;
+      font-weight: 700;
+      color: #12211A;
+      line-height: 1.08;
+    }
+    .lcd-unit { font-size: 12px; font-weight: 600; margin-left: 2px; }
+    .focus-info { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .focus-loc { font-size: 13.5px; font-weight: 700; color: var(--steel); }
+    .spoken-cue {
+      background: var(--ok-soft);
+      border-left: 3px solid var(--ok);
+      padding: 5px 8px;
+      font-size: 12px;
+      color: #164D31;
+      border-radius: 2px;
+    }
+    .quick-entry { display: flex; gap: 6px; margin-top: 2px; }
+    .quick-entry input {
+      flex: 1;
+      min-width: 0;
+      border: 1.5px solid var(--steel);
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-family: var(--font-num);
+      font-size: 16px;
+      font-weight: 700;
+      outline: none;
+    }
+    .quick-entry button {
+      padding: 6px 11px;
+      border: none;
+      border-radius: 5px;
+      background: var(--steel);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Built-in Mobile Field Numeric Keypad (0.1 μm precision) */
+    .keypad-wrap {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #E2E9ED;
+    }
+    .keypad-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .kbd-toggle {
+      background: #EEF3F6;
+      border: 1px solid #C2D0D8;
+      color: var(--steel);
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+    .kbtn {
+      appearance: none;
+      min-height: 46px;
+      border: 1px solid #C2CED6;
+      border-radius: 8px;
+      background: #F8FAFB;
+      color: var(--ink);
+      font-family: var(--font-num);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #C5D0D8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .kbtn:active {
+      transform: translateY(1.5px);
+      box-shadow: 0 0 0 #C5D0D8;
+      background: #E4EEF3;
+    }
+    .kbtn.fn {
+      font-family: var(--font-ui);
+      font-size: 14.5px;
+      background: #EBF1F4;
+      color: #243947;
+    }
+    .kbtn.dot {
+      background: #EEF6F1;
+      border-color: #9ACCAE;
+      color: var(--ok);
+      font-size: 26px;
+    }
+    .kbtn.confirm {
+      grid-column: span 2;
+      font-family: var(--font-ui);
+      font-size: 16px;
+      background: var(--ok);
+      border-color: #15623B;
+      color: #FFFFFF;
+      box-shadow: 0 2px 0 #114D2F;
+    }
+    .kbtn.confirm:active { background: #16623C; }
+
+    /* Rounding Audit */
+    .audit-grid { display: grid; grid-template-columns: 1fr; gap: 7px; font-size: 12.5px; }
+    .audit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 6px 9px;
+      background: #F6F8F9;
+      border: 1px solid #DCE4E9;
+      border-radius: 4px;
+      gap: 8px;
+    }
+    .audit-row.final { background: var(--ok-soft); border-color: #A7D7BC; }
+    .audit-val { font-family: var(--font-num); font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .audit-rule { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .cal-summary { font-size: 12px; color: var(--muted); margin-top: 8px; padding-top: 8px; border-top: 1px solid #E3E9ED; }
+
+    /* ========== Mobile-Only Metadata & Calibration Cards Panel ========== */
+    .mobile-meta-panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mform-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .mfield {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mfield.full { grid-column: 1 / -1; }
+    .mfield label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .mfield input[type="text"],
+    .mfield input[type="date"],
+    .mfield textarea {
+      width: 100%;
+      min-height: 40px;
+      border: 1.5px solid #C5D1D9;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 15px;
+      font-family: var(--font-ui);
+      color: var(--ink);
+      background: #FFFFFF;
+      outline: none;
+    }
+    .mfield input:focus, .mfield textarea:focus { border-color: var(--steel); background: #F4F9FB; }
+    .mcal-card {
+      background: #F6F9FA;
+      border: 1.5px solid #CFD9E0;
+      border-radius: 6px;
+      padding: 8px 9px;
+      margin-bottom: 8px;
+    }
+    .mcal-card.active-shim {
+      border-color: var(--steel);
+      background: #F2F7FA;
+    }
+    .mcal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .mcal-nom {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .mcal-nom input {
+      width: 68px;
+      min-height: 30px;
+      border: 1.5px solid var(--steel);
+      border-radius: 5px;
+      text-align: center;
+      font-family: var(--font-num);
+      font-size: 14px;
+      font-weight: 700;
+      background: #FFFFFF;
+      outline: none;
+    }
+    .mcal-nom input.active-cal-slot {
+      border-color: var(--signal);
+      background: var(--signal-soft);
+      color: var(--signal);
+    }
+    .mcal-vals {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+    .mcal-vals input {
+      width: 100%;
+      min-height: 38px;
+      border: 1.5px solid #C2CED6;
+      border-radius: 6px;
+      text-align: center;
+      font-family: var(--font-num);
+      font-size: 14px;
+      font-weight: 700;
+      background: #FFFFFF;
+      color: var(--ink);
+      outline: none;
+    }
+    .mcal-vals input.filled-cal-slot:not(.active-cal-slot) {
+      background: #EEF7F2;
+      border-color: #9ED0B5;
+    }
+    .mcal-vals input.active-cal-slot,
+    .mcal-vals input:focus {
+      border-color: var(--signal);
+      background: #FCECEB;
+      box-shadow: inset 0 0 0 1px var(--signal);
+    }
+    .mcal-stat {
+      margin-top: 5px;
+      font-size: 11.5px;
+      display: flex;
+      justify-content: space-between;
+      color: var(--steel);
+      font-family: var(--font-num);
+    }
+    .cal-focus-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #EDF2F5;
+      border: 1px solid #C8D4DC;
+      border-radius: 6px;
+      padding: 6px 10px;
+      margin: 6px 0;
+    }
+    .cal-focus-lcd {
+      font-family: var(--font-num);
+      font-size: 20px;
+      font-weight: 700;
+      color: #12211A;
+      background: #D5E4DC;
+      border: 2px solid #22303B;
+      border-radius: 5px;
+      padding: 2px 10px;
+      min-width: 98px;
+      text-align: right;
+    }
+
+    /* Mobile Bottom Navigation Tab Bar */
+    .mobile-tabbar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: #FFFFFF;
+      border-top: 1.5px solid #C6D1D8;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      box-shadow: 0 -4px 14px rgba(17, 24, 31, 0.08);
+    }
+    .mtab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 7px 4px;
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .mtab-btn .ico { font-size: 16px; line-height: 1; }
+    .mtab-btn.active {
+      background: var(--steel-soft);
+      color: var(--steel);
+    }
+
+    .mobile-sheet-actions {
+      display: none;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .mobile-sheet-actions .btn {
+      flex: 1;
+      min-height: 40px;
+      font-size: 13px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--tabbar-h) + 18px);
+      left: 50%;
+      transform: translate(-50%, 10px);
+      background: #1A2B36;
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.24);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 110;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ========== Mobile Responsive Layout (<= 960px) ========== */
+    @media (max-width: 960px) {
+      body { padding-bottom: calc(var(--tabbar-h) + 12px + env(safe-area-inset-bottom)); }
+      .topbar { padding: 7px 10px; flex-wrap: nowrap; gap: 6px; }
+      .topbar-title { font-size: 14.5px; }
+      .topbar-code { display: none; }
+      .topbar-controls { display: none; }
+      .mobile-top-actions { display: flex; gap: 5px; }
+      .mobile-top-actions .btn { padding: 5px 8px; font-size: 12px; }
+
+      .workspace {
+        display: block;
+        padding: 7px 8px 10px;
+        max-width: 100%;
+      }
+      .console-panel { position: static; gap: 8px; }
+      .mobile-tabbar { display: grid; }
+      .keypad-wrap { display: block; margin-top: 7px; padding-top: 7px; }
+      .keypad-bar { margin-bottom: 6px; }
+      .keypad-grid { gap: 5px; }
+      .mobile-sheet-actions { display: flex; }
+      .group-tabs { margin-bottom: 6px; gap: 5px; }
+      .gtab, .gtab-add { padding: 4px 9px; min-height: 30px; font-size: 12px; }
+      .specimen-stage { padding: 4px; }
+      .legend-row { display: none; }
+      .quick-entry.mobile-hidden { display: none; }
+
+      /* Tab visibility control on mobile */
+      body[data-mtab="measure"] #sheet-section { display: none; }
+      body[data-mtab="measure"] #mobile-meta-section { display: none; }
+      body[data-mtab="measure"] #console-section { display: flex; }
+
+      body[data-mtab="meta"] #sheet-section { display: none; }
+      body[data-mtab="meta"] #console-section { display: none; }
+      body[data-mtab="meta"] #mobile-meta-section { display: flex; }
+
+      body[data-mtab="sheet"] #console-section { display: none; }
+      body[data-mtab="sheet"] #mobile-meta-section { display: none; }
+      body[data-mtab="sheet"] #sheet-section { display: block; }
+
+      /* Compact mobile LCD + Specimen styling so entire cockpit + full 4-row keypad fits above fold */
+      .panel-head { padding: 6px 10px; }
+      .panel-head h2 { font-size: 13.5px; white-space: nowrap; }
+      .panel-body { padding: 8px 9px; }
+      .point-chips { gap: 4px; margin-bottom: 7px; }
+      .pchip { padding: 4px 2px; }
+      .pchip-val { font-size: 13.5px; }
+      .lcd-strip { grid-template-columns: 128px 1fr; gap: 8px; }
+      .lcd-screen { padding: 5px 8px; }
+      .lcd-val { font-size: 23px; }
+      .focus-loc { font-size: 12.5px; }
+      .spoken-cue { padding: 4px 7px; font-size: 11.5px; }
+      .quick-entry input { font-size: 16px; }
+
+      /* Official A4 Sheet cleanly scrollable horizontally on narrow phone screens */
+      .sheet-scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 5px;
+      }
+      .sheet-wrap {
+        min-width: 720px;
+        padding: 18px 20px 22px;
+      }
+    }
+
+    /* ========== Print A4 Exact Styling ========== */
+    @page { size: A4 portrait; margin: 12mm 14mm; }
+    @media print {
+      html, body { background: #FFFFFF !important; padding-bottom: 0 !important; }
+      .topbar, .console-panel, .mobile-meta-panel, .mobile-tabbar, .mobile-sheet-actions,
+      .sheet-group-bar, .part-badge, .cal-hint, .result-sub, .toast, .drawer-backdrop, .settings-drawer {
+        display: none !important;
+      }
+      #sheet-section { display: block !important; }
+      .workspace { display: block !important; padding: 0 !important; max-width: none !important; }
+      .sheet-scroll { overflow: visible !important; }
+      .sheet-wrap { min-width: 0 !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
+      table.record-table td, table.record-table th, td.active-cell, td.has-value, td.warn-cell,
+      .calc-cell, .result-cell, .point-lbl, .point-lbl.active-pt {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      .num-input, .cell-input, .part-textarea, .sb-input, .sig-field input, .sheet-rec-no input, .inline-edit input {
+        box-shadow: none !important;
+        background: transparent !important;
+        color: #000000 !important;
+      }
+      .num-input::placeholder { color: transparent !important; }
+      body.print-with-diagram #console-section {
+        display: block !important;
+        page-break-before: always;
+        position: static !important;
+      }
+      body.print-with-diagram #console-section .panel-box:not(#diagram-panel) {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body data-mtab="measure">
+
+  <!-- Top Utility Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-title">涂层测厚记录</div>
+      <span class="topbar-code">JSYP03006</span>
+      <span class="topbar-prec">0.1μm</span>
+    </div>
+
+    <!-- Desktop full controls -->
+    <div class="topbar-controls">
+      <label class="ctrl-group" title="国家标准数值修约规则">
+        <span>修约</span>
+        <select id="opt-rounding">
+          <option value="gbt8170" selected>GB/T 8170 五成双</option>
+          <option value="halfup">常规四舍五入</option>
+        </select>
+      </label>
+      <label class="ctrl-group" title="各测点平均值与自校准平均值保留位数">
+        <span>均值位数</span>
+        <select id="opt-avg-dec">
+          <option value="1" selected>0.1 (1位小数)</option>
+          <option value="0">1 (个位)</option>
+          <option value="2">0.01 (2位小数)</option>
+        </select>
+      </label>
+      <label class="ctrl-group" title="最终结果（修约至个位）计算来源">
+        <span>结果基准</span>
+        <select id="opt-result-basis">
+          <option value="raw" selected>全部实测值均算</option>
+          <option value="pointAvg">测点均值再均算</option>
+        </select>
+      </label>
+      <label class="ctrl-group" title="0.1μm 设备输入整值后自动补齐 .0">
+        <input type="checkbox" id="opt-pad-01" checked style="accent-color:#46D68B;" />
+        <span>补齐 0.1</span>
+      </label>
+      <label class="ctrl-group" title="自校准参考允差">
+        <span>允差</span>
+        <select id="opt-cal-tol">
+          <option value="3pct1" selected>±(3%+1.0μm)</option>
+          <option value="2pct1">±(2%+1.0μm)</option>
+          <option value="1pct1">±(1%+1.0μm)</option>
+          <option value="5pct">±5%</option>
+        </select>
+      </label>
+      <button type="button" class="btn" id="btn-demo">示例</button>
+      <button type="button" class="btn" id="btn-copy-annex3">复制附件3</button>
+      <button type="button" class="btn" id="btn-export">导出</button>
+      <button type="button" class="btn" id="btn-import">导入</button>
+      <input type="file" id="file-import" accept=".json" style="display:none" />
+      <button type="button" class="btn btn-danger" id="btn-clear">清空</button>
+      <button type="button" class="btn btn-primary" id="btn-print">打印 A4</button>
+    </div>
+
+    <!-- Mobile compact top buttons -->
+    <div class="mobile-top-actions">
+      <button type="button" class="btn" id="mbtn-demo">示例</button>
+      <button type="button" class="btn" id="mbtn-settings">设置 ⚙</button>
+      <button type="button" class="btn btn-primary" id="mbtn-print">打印</button>
+    </div>
+  </header>
+
+  <!-- Mobile Settings Bottom Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <div class="settings-drawer" id="settings-drawer" aria-label="计算与修约设置">
+    <div class="drawer-head">
+      <h3>计算、修约与数据管理（0.1 μm 设备）</h3>
+      <button type="button" class="btn" id="btn-close-drawer" style="background:#EDF2F5; color:#11181F; border-color:#C3CDD4;">完成</button>
+    </div>
+    <div class="drawer-field">
+      <span>数值修约规则</span>
+      <select id="m-opt-rounding">
+        <option value="gbt8170">GB/T 8170 四舍六入五成双</option>
+        <option value="halfup">常规四舍五入</option>
+      </select>
+    </div>
+    <div class="drawer-field">
+      <span>测点/自校准平均值位数</span>
+      <select id="m-opt-avg-dec">
+        <option value="1">保留 1 位小数 (0.1 μm)</option>
+        <option value="0">修约至个位 (1 μm)</option>
+        <option value="2">保留 2 位小数 (0.01 μm)</option>
+      </select>
+    </div>
+    <div class="drawer-field">
+      <span>最终结果（修约个位）计算基准</span>
+      <select id="m-opt-result-basis">
+        <option value="raw">按全部实测值均算再修约</option>
+        <option value="pointAvg">按测点修约均值再均算</option>
+      </select>
+    </div>
+    <div class="drawer-field">
+      <span>自校准参考允差</span>
+      <select id="m-opt-cal-tol">
+        <option value="3pct1">±(3% + 1.0 μm)</option>
+        <option value="2pct1">±(2% + 1.0 μm)</option>
+        <option value="1pct1">±(1% + 1.0 μm)</option>
+        <option value="5pct">±5%</option>
+      </select>
+    </div>
+    <div class="drawer-field">
+      <span>0.1 μm 读数自动补齐 1 位小数（如 214 → 214.0）</span>
+      <input type="checkbox" id="m-opt-pad-01" style="width:20px; height:20px; accent-color:var(--steel);" />
+    </div>
+    <div class="drawer-actions">
+      <button type="button" class="btn" id="mbtn-copy">复制附件3数据</button>
+      <button type="button" class="btn" id="mbtn-export">导出 JSON 备份</button>
+      <button type="button" class="btn" id="mbtn-import">导入 JSON 恢复</button>
+      <button type="button" class="btn btn-danger" id="mbtn-clear">清空实测数值</button>
+    </div>
+  </div>
+
+  <main class="workspace">
+    <!-- ========== SECTION 1: Official A4 Record Table (Desktop Left / Mobile Tab 3) ========== -->
+    <section id="sheet-section" aria-label="钢结构防腐涂层厚度现场测试原始记录表">
+      <div class="mobile-sheet-actions">
+        <button type="button" class="btn" id="msheet-copy">复制附件3数据</button>
+        <button type="button" class="btn btn-primary" id="msheet-print">打印 / 存 A4 PDF</button>
+      </div>
+      <div class="sheet-scroll">
+        <div class="sheet-wrap" id="record-sheet">
+          <div class="sheet-page-num">
+            <span>第</span><input type="text" id="meta-page-cur" value="1" aria-label="当前页" /><span>页</span>
+            <span style="margin-left:6px">共</span><input type="text" id="meta-page-tot" value="1" aria-label="总页数" /><span>页</span>
+          </div>
+
+          <div class="sheet-title-row">
+            <div class="sheet-title">钢结构防腐涂层厚度现场测试原始记录表</div>
+            <div class="sheet-form-code">JSYP03006</div>
+          </div>
+
+          <div class="sheet-rec-no">
+            <span>记录编号：</span>
+            <input type="text" id="meta-rec-no" placeholder="输入记录编号" />
+          </div>
+
+          <div class="sheet-org-row">
+            <span class="inline-edit">
+              <span>检测单位名称：</span>
+              <input type="text" id="meta-org" value="宁波市交通建设工程试验检测中心有限公司" style="width:310px" />
+            </span>
+            <span class="inline-edit">
+              <span>受控编号：</span>
+              <input type="text" id="meta-ctrl" value="NJSJ-JL37-SGJGJC001-2026" style="width:196px; font-family: var(--font-num); font-size: 13px;" />
+            </span>
+          </div>
+
+          <div class="record-frame">
+            <!-- Band 1: Basic Info + Instruments -->
+            <table class="record-table">
+              <colgroup>
+                <col style="width:15%" />
+                <col style="width:35%" />
+                <col style="width:17%" />
+                <col style="width:33%" />
+              </colgroup>
+              <tbody>
+                <tr>
+                  <td class="lbl">样品名称</td>
+                  <td><input class="cell-input" id="meta-sample-name" placeholder="如：10#热轧普通槽钢（比对样品）" /></td>
+                  <td class="lbl">涂层类型</td>
+                  <td><input class="cell-input" id="meta-coat-type" placeholder="如：喷涂色漆 / 防腐涂层" /></td>
+                </tr>
+                <tr>
+                  <td class="lbl">样品编号</td>
+                  <td><input class="cell-input" id="meta-sample-no" placeholder="如：BM-2026-01" /></td>
+                  <td class="lbl">技术要求</td>
+                  <td><input class="cell-input" id="meta-spec" placeholder="如：≥200（用于超限提示）" /></td>
+                </tr>
+                <tr>
+                  <td class="lbl">样品描述</td>
+                  <td><input class="cell-input" id="meta-sample-desc" placeholder="如：封条完好，10#槽钢长500mm" /></td>
+                  <td class="lbl">检测依据</td>
+                  <td class="left">
+                    <div style="margin-bottom:2px"><label class="chk-wrap"><input type="checkbox" id="std-jts" checked /><span>JTS/T 209-2020</span></label></div>
+                    <div><label class="chk-wrap"><input type="checkbox" id="std-gbt" checked /><span>GB/T 13452.2-2008</span></label></div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="lbl">试验日期</td>
+                  <td><input class="cell-input" type="date" id="meta-date" /></td>
+                  <td class="lbl">试验环境</td>
+                  <td class="left">
+                    <span>温度</span>
+                    <input class="sb-input" id="meta-temp" style="width:68px" placeholder="20.0" />
+                    <span>℃</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="lbl">主要仪器设备</td>
+                  <td colspan="3" class="left" style="line-height:1.85">
+                    <label class="chk-wrap"><input type="checkbox" id="eq-gauge" checked /><span>涂层测厚仪（SB-<input class="sb-input" id="eq-gauge-no" placeholder="编号" />）</span></label>
+                    <label class="chk-wrap"><input type="checkbox" id="eq-shim" checked /><span>涂层测厚仪校准片（SB-<input class="sb-input" id="eq-shim-no" placeholder="编号" />）</span></label>
+                    <label class="chk-wrap"><input type="checkbox" id="eq-ruler" /><span>钢直尺（SB-<input class="sb-input" id="eq-ruler-no" placeholder="编号" />）</span></label>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Band 2: Self-Calibration (Exact 9-Column Word Layout) -->
+            <table class="record-table">
+              <colgroup>
+                <col style="width:12%" />
+                <col style="width:12.5%" />
+                <col style="width:9.5%" />
+                <col style="width:9.5%" />
+                <col style="width:9.5%" />
+                <col style="width:9.5%" />
+                <col style="width:9.5%" />
+                <col style="width:14%" />
+                <col style="width:14%" />
+              </colgroup>
+              <tbody>
+                <tr>
+                  <td class="lbl" rowspan="4">自校准</td>
+                  <td class="lbl" rowspan="2">校准片厚度<br/>（μm）</td>
+                  <td class="lbl" colspan="6">校准片实测数值（μm）</td>
+                  <td class="lbl" rowspan="2">判定</td>
+                </tr>
+                <tr>
+                  <td class="lbl">测试 1</td>
+                  <td class="lbl">测试 2</td>
+                  <td class="lbl">测试 3</td>
+                  <td class="lbl">测试 4</td>
+                  <td class="lbl">测试 5</td>
+                  <td class="lbl">平均值</td>
+                </tr>
+                <tr data-cal-row="0">
+                  <td><input class="num-input" data-cal="0" data-cal-field="nom" inputmode="decimal" placeholder="100.0" /></td>
+                  <td><input class="num-input" data-cal="0" data-cal-field="t0" inputmode="decimal" placeholder="0.0" /></td>
+                  <td><input class="num-input" data-cal="0" data-cal-field="t1" inputmode="decimal" placeholder="0.0" /></td>
+                  <td><input class="num-input" data-cal="0" data-cal-field="t2" inputmode="decimal" placeholder="0.0" /></td>
+                  <td><input class="num-input" data-cal="0" data-cal-field="t3" inputmode="decimal" placeholder="0.0" /></td>
+                  <td><input class="num-input" data-cal="0" data-cal-field="t4" inputmode="decimal" placeholder="0.0" /></td>
+                  <td class="calc-cell empty" id="cal-avg-0">—</td>
+                  <td rowspan="2" style="padding:6px 4px;">
+                    <div class="judge-stack">
+                      <label class="chk-wrap"><input type="checkbox" id="cal-judge-ok" /><span>符合</span></label>
+                      <label class="chk-wrap"><input type="checkbox" id="cal-judge-ng" /><span>不符合</span></label>
+                    </div>
+                    <span id="cal-auto-msg" class="cal-hint" style="margin-top:6px;">待输入</span>
+                  </td>
+                </tr>
+                <tr data-cal-row="1">
+                  <td><input class="num-input" data-cal="1" data-cal-field="nom" inputmode="decimal" placeholder="300.0" /></td>
+                  <td><input class="num-input" data-cal="1" data-cal-field="t0" inputmode="decimal" placeholder="0.0" /></td>
+                  <td><input class="num-input" data-cal="1" data-cal-field="t1" inputmode="decimal" placeholder="0.0" /></td>
+                  <td><input class="num-input" data-cal="1" data-cal-field="t2" inputmode="decimal" placeholder="0.0" /></td>
+                  <td><input class="num-input" data-cal="1" data-cal-field="t3" inputmode="decimal" placeholder="0.0" /></td>
+                  <td><input class="num-input" data-cal="1" data-cal-field="t4" inputmode="decimal" placeholder="0.0" /></td>
+                  <td class="calc-cell empty" id="cal-avg-1">—</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Band 3: Coating Thickness Measurements -->
+            <table class="record-table" id="main-record-table">
+              <colgroup>
+                <col style="width:10.5%" />
+                <col style="width:10.5%" />
+                <col style="width:15.8%" />
+                <col style="width:15.8%" />
+                <col style="width:15.8%" />
+                <col style="width:15.8%" />
+                <col style="width:15.8%" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <td class="lbl" colspan="2" rowspan="2">结构部位 /<br/>构件名称</td>
+                  <td class="lbl" colspan="5">防腐涂层厚度测量结果（μm）</td>
+                </tr>
+                <tr>
+                  <td class="lbl">位置 1</td>
+                  <td class="lbl">位置 2</td>
+                  <td class="lbl">位置 3</td>
+                  <td class="lbl">平均值</td>
+                  <td class="lbl">结果</td>
+                </tr>
+              </thead>
+              <tbody id="groups-tbody"></tbody>
+            </table>
+
+            <!-- Band 4: Remarks -->
+            <table class="record-table">
+              <colgroup>
+                <col style="width:21%" />
+                <col style="width:79%" />
+              </colgroup>
+              <tbody>
+                <tr>
+                  <td class="lbl" style="height:44px">备注</td>
+                  <td>
+                    <input class="cell-input" id="meta-remark" placeholder="如：仪器分度值 0.1μm；结果修约至个位（GB/T 8170-2008），其他数据按实测填写。" />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="sheet-footer">
+            <div class="sig-field"><span>检测：</span><input type="text" id="sig-tester" /></div>
+            <div class="sig-field"><span>记录：</span><input type="text" id="sig-recorder" /></div>
+            <div class="sig-field"><span>复核：</span><input type="text" id="sig-reviewer" /></div>
+            <div class="sig-field"><span>日期：</span><input type="date" id="sig-date" /></div>
+          </div>
+
+          <div class="sheet-group-bar">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button type="button" class="btn" id="btn-add-group" style="background:#EDF3F6; color:var(--steel); border-color:#A9BECB;">+ 增加构件测区（3测点）</button>
+              <button type="button" class="btn" id="btn-del-group" style="background:#F7F3F3; color:#7A322F; border-color:#D8B8B6;">− 删除末尾测区</button>
+            </div>
+            <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--muted); cursor:pointer;">
+              <input type="checkbox" id="opt-print-diagram" />
+              <span>打印时附页输出测点位示意图</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 2: Mobile Metadata & Self-Calibration Tab (Mobile Tab 2) ========== -->
+    <section class="mobile-meta-panel" id="mobile-meta-section" aria-label="手机端表头与自校准录入">
+      <div class="panel-box">
+        <div class="panel-head">
+          <h2>自校准录入（0.1 μm · 2 组校准片）</h2>
+          <span id="mcal-badge" style="font-size:12px; font-weight:700; color:var(--steel); white-space:nowrap;">待输入</span>
+        </div>
+        <div class="panel-body">
+          <div class="mcal-card active-shim" id="mcal-card-0">
+            <div class="mcal-top">
+              <div class="mcal-nom">
+                <span>片1</span>
+                <input type="text" inputmode="decimal" data-mcal="0" data-mcal-field="nom" placeholder="100.0" />
+                <span>μm</span>
+              </div>
+              <span id="mcal-avg-0" style="font-family:var(--font-num); font-size:13px; font-weight:700; color:var(--steel);">均值 —</span>
+            </div>
+            <div class="mcal-vals">
+              <input type="text" inputmode="decimal" data-mcal="0" data-mcal-field="t0" placeholder="测1" />
+              <input type="text" inputmode="decimal" data-mcal="0" data-mcal-field="t1" placeholder="测2" />
+              <input type="text" inputmode="decimal" data-mcal="0" data-mcal-field="t2" placeholder="测3" />
+              <input type="text" inputmode="decimal" data-mcal="0" data-mcal-field="t3" placeholder="测4" />
+              <input type="text" inputmode="decimal" data-mcal="0" data-mcal-field="t4" placeholder="测5" />
+            </div>
+            <div class="mcal-stat" id="mcal-stat-0"><span>点选格子用下方键盘录入 5 次实测值</span></div>
+          </div>
+
+          <div class="mcal-card" id="mcal-card-1">
+            <div class="mcal-top">
+              <div class="mcal-nom">
+                <span>片2</span>
+                <input type="text" inputmode="decimal" data-mcal="1" data-mcal-field="nom" placeholder="300.0" />
+                <span>μm</span>
+              </div>
+              <span id="mcal-avg-1" style="font-family:var(--font-num); font-size:13px; font-weight:700; color:var(--steel);">均值 —</span>
+            </div>
+            <div class="mcal-vals">
+              <input type="text" inputmode="decimal" data-mcal="1" data-mcal-field="t0" placeholder="测1" />
+              <input type="text" inputmode="decimal" data-mcal="1" data-mcal-field="t1" placeholder="测2" />
+              <input type="text" inputmode="decimal" data-mcal="1" data-mcal-field="t2" placeholder="测3" />
+              <input type="text" inputmode="decimal" data-mcal="1" data-mcal-field="t3" placeholder="测4" />
+              <input type="text" inputmode="decimal" data-mcal="1" data-mcal-field="t4" placeholder="测5" />
+            </div>
+            <div class="mcal-stat" id="mcal-stat-1"><span>点选格子用下方键盘录入 5 次实测值</span></div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:2px 2px 4px;">
+            <div style="font-size:12.5px;">
+              <strong>判定：</strong>
+              <label class="chk-wrap" style="font-size:13px; margin-right:8px;"><input type="checkbox" id="m-cal-ok" /><span>符合</span></label>
+              <label class="chk-wrap" style="font-size:13px; margin-right:0;"><input type="checkbox" id="m-cal-ng" /><span>不符合</span></label>
+            </div>
+            <button type="button" class="kbd-toggle" id="btn-cal-kbd-mode">切换系统键盘</button>
+          </div>
+
+          <!-- Active calibration focus strip + Built-in 0.1 μm Keypad -->
+          <div class="cal-focus-bar" id="cal-focus-bar">
+            <div style="min-width:0;">
+              <div id="cal-focus-label" style="font-size:13px; font-weight:700; color:var(--steel);">校准片 1 · 测试 1</div>
+              <div style="font-size:11px; color:var(--muted);">防误触 0.1 μm 键盘 · 输完自动跳下一格</div>
+            </div>
+            <div class="cal-focus-lcd"><span id="cal-lcd-num">---.-</span><span style="font-size:11px; margin-left:2px;">μm</span></div>
+          </div>
+
+          <div class="keypad-grid" id="cal-keypad-grid">
+            <button type="button" class="kbtn" data-calkey="7">7</button>
+            <button type="button" class="kbtn" data-calkey="8">8</button>
+            <button type="button" class="kbtn" data-calkey="9">9</button>
+            <button type="button" class="kbtn fn" data-calkey="back">⌫ 退格</button>
+
+            <button type="button" class="kbtn" data-calkey="4">4</button>
+            <button type="button" class="kbtn" data-calkey="5">5</button>
+            <button type="button" class="kbtn" data-calkey="6">6</button>
+            <button type="button" class="kbtn fn" data-calkey="clr">清空</button>
+
+            <button type="button" class="kbtn" data-calkey="1">1</button>
+            <button type="button" class="kbtn" data-calkey="2">2</button>
+            <button type="button" class="kbtn" data-calkey="3">3</button>
+            <button type="button" class="kbtn fn" data-calkey="prev">← 上一格</button>
+
+            <button type="button" class="kbtn" data-calkey="0">0</button>
+            <button type="button" class="kbtn dot" data-calkey=".">.</button>
+            <button type="button" class="kbtn confirm" data-calkey="next">✓ 确认并下一格</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-head"><h2>样品、设备与签字信息</h2></div>
+        <div class="panel-body">
+          <div class="mform-grid">
+            <div class="mfield"><label>记录编号</label><input type="text" data-mmeta="recNo" placeholder="JL-2026-0306" /></div>
+            <div class="mfield"><label>样品编号</label><input type="text" data-mmeta="sampleNo" placeholder="BM-2026-01" /></div>
+            <div class="mfield full"><label>样品名称</label><input type="text" data-mmeta="sampleName" placeholder="10# 热轧普通槽钢（长 500mm）" /></div>
+            <div class="mfield"><label>涂层类型</label><input type="text" data-mmeta="coatType" placeholder="防腐色漆涂层" /></div>
+            <div class="mfield"><label>技术要求 (μm)</label><input type="text" data-mmeta="spec" placeholder="如 ≥200" /></div>
+            <div class="mfield full"><label>样品描述</label><input type="text" data-mmeta="sampleDesc" placeholder="封条完好，表面无损伤" /></div>
+            <div class="mfield"><label>试验日期</label><input type="date" data-mmeta="date" /></div>
+            <div class="mfield"><label>环境温度 (℃)</label><input type="text" inputmode="decimal" data-mmeta="temp" placeholder="21.5" /></div>
+            <div class="mfield"><label>测厚仪编号 (SB-)</label><input type="text" data-mmeta="eqGaugeNo" placeholder="CH012" /></div>
+            <div class="mfield"><label>校准片编号 (SB-)</label><input type="text" data-mmeta="eqShimNo" placeholder="JZ008" /></div>
+            <div class="mfield"><label>检测人</label><input type="text" data-mmeta="sigTester" placeholder="姓名" /></div>
+            <div class="mfield"><label>记录人</label><input type="text" data-mmeta="sigRecorder" placeholder="姓名" /></div>
+            <div class="mfield"><label>复核人</label><input type="text" data-mmeta="sigReviewer" placeholder="姓名" /></div>
+            <div class="mfield"><label>签字日期</label><input type="date" data-mmeta="sigDate" /></div>
+            <div class="mfield full"><label>备注</label><input type="text" data-mmeta="remark" placeholder="异常现象或修约备注" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 3: Interactive Point-Linkage Cockpit (Desktop Right / Mobile Tab 1) ========== -->
+    <aside class="console-panel" id="console-section" aria-label="测点位实时联动台">
+      <!-- 1. Specimen Point-Linkage Diagram -->
+      <div class="panel-box" id="diagram-panel">
+        <div class="panel-head">
+          <h2>测点位联动图</h2>
+          <span id="progress-pill" style="font-family:var(--font-num); font-size:12px; color:var(--steel); font-weight:700; white-space:nowrap;">构件1 · 0/9</span>
+        </div>
+        <div class="panel-body">
+          <div class="group-tabs" id="group-tabs"></div>
+
+          <div class="specimen-stage">
+            <svg id="specimen-svg" viewBox="0 0 560 264" xmlns="http://www.w3.org/2000/svg">
+              <rect x="12" y="34" width="536" height="188" rx="4" fill="#6F8C9B" stroke="#1A2B36" stroke-width="2.5"/>
+              <rect x="12" y="34" width="536" height="16" fill="#4A6B7B" stroke="#1A2B36" stroke-width="1.5"/>
+              <rect x="12" y="206" width="536" height="16" fill="#4A6B7B" stroke="#1A2B36" stroke-width="1.5"/>
+              <rect x="22" y="60" width="76" height="46" rx="2" fill="#FFFFFF" stroke="#1A2B36" stroke-width="2"/>
+              <text x="60" y="80" font-size="12" font-weight="700" text-anchor="middle" fill="#1A2B36">编号</text>
+              <text id="svg-sample-no" x="60" y="98" font-size="10" font-family="Consolas, monospace" text-anchor="middle" fill="#2C5364">10#槽钢</text>
+
+              <g id="svg-points-layer"></g>
+
+              <g id="svg-probe" style="transition: transform 0.22s cubic-bezier(.2,.8,.2,1); pointer-events:none;">
+                <rect x="-8" y="-30" width="16" height="21" rx="3" fill="#1A2B36" stroke="#FFFFFF" stroke-width="1.5"/>
+                <polygon points="-5,-9 5,-9 0,0" fill="#C9382B"/>
+                <circle cx="0" cy="-23" r="2.5" fill="#46D68B"/>
+              </g>
+
+              <line x1="12" y1="240" x2="548" y2="240" stroke="#4F606D" stroke-width="1.5"/>
+              <line x1="12" y1="233" x2="12" y2="247" stroke="#4F606D" stroke-width="1.5"/>
+              <line x1="548" y1="233" x2="548" y2="247" stroke="#4F606D" stroke-width="1.5"/>
+              <rect x="234" y="230" width="92" height="20" fill="#F4F7F8"/>
+              <text x="280" y="245" font-size="12.5" font-family="Consolas, monospace" font-weight="700" text-anchor="middle" fill="#324654">500 mm</text>
+            </svg>
+          </div>
+
+          <div class="legend-row">
+            <span class="legend-item"><i class="leg-dot" style="background:#FFFFFF; border:2px dashed #1A2B36;"></i>待测</span>
+            <span class="legend-item"><i class="leg-dot" style="background:#C9382B;"></i>当前</span>
+            <span class="legend-item"><i class="leg-dot" style="background:#1D7A4C;"></i>已测</span>
+            <span class="legend-item" style="margin-left:auto; color:var(--steel);">点击任意圆点切换测位</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Live 0.1 μm Gauge Monitor + Active Point Chips + Mobile Field Keypad -->
+      <div class="panel-box">
+        <div class="panel-head">
+          <h2>实时读数与快速录入（0.1 μm）</h2>
+          <span id="focus-coord" style="font-family:var(--font-num); font-size:12px; color:var(--muted);">G1 · 测点1-位1</span>
+        </div>
+        <div class="panel-body">
+          <!-- 3 Positions + Point Mean + Group Integer Result Chips -->
+          <div class="point-chips" id="point-chips"></div>
+
+          <div class="lcd-strip">
+            <div class="lcd-screen">
+              <div class="lcd-meta" id="lcd-meta">Fe 0.1μm · 7C</div>
+              <div class="lcd-val"><span id="lcd-num">---.-</span><span class="lcd-unit">μm</span></div>
+            </div>
+            <div class="focus-info">
+              <div class="focus-loc" id="focus-loc">构件 1 · 测点 1 · 位置 1</div>
+              <div class="spoken-cue" id="spoken-cue">口述核对：输入读数后自动显示播报值</div>
+              <div class="quick-entry mobile-hidden" id="quick-entry-row">
+                <input type="text" id="quick-num" inputmode="decimal" placeholder="如 214.3" />
+                <button type="button" id="btn-quick-next">下一位 ↵</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thumb-Friendly Built-In Field Keypad (shown on mobile; toggleable to system keyboard) -->
+          <div class="keypad-wrap" id="keypad-wrap">
+            <div class="keypad-bar">
+              <span>现场防误触数字键盘（精度 0.1 μm）</span>
+              <button type="button" class="kbd-toggle" id="btn-kbd-mode">切换系统键盘</button>
+            </div>
+            <div class="keypad-grid" id="keypad-grid">
+              <button type="button" class="kbtn" data-key="7">7</button>
+              <button type="button" class="kbtn" data-key="8">8</button>
+              <button type="button" class="kbtn" data-key="9">9</button>
+              <button type="button" class="kbtn fn" data-key="back">⌫ 退格</button>
+
+              <button type="button" class="kbtn" data-key="4">4</button>
+              <button type="button" class="kbtn" data-key="5">5</button>
+              <button type="button" class="kbtn" data-key="6">6</button>
+              <button type="button" class="kbtn fn" data-key="clr">清空</button>
+
+              <button type="button" class="kbtn" data-key="1">1</button>
+              <button type="button" class="kbtn" data-key="2">2</button>
+              <button type="button" class="kbtn" data-key="3">3</button>
+              <button type="button" class="kbtn fn" data-key="prev">← 上一位</button>
+
+              <button type="button" class="kbtn" data-key="0">0</button>
+              <button type="button" class="kbtn dot" data-key=".">.</button>
+              <button type="button" class="kbtn confirm" data-key="next">✓ 确认并下一位</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. GB/T 8170 Rounding Audit -->
+      <div class="panel-box">
+        <div class="panel-head">
+          <h2>计算与修约审计（GB/T 8170-2008）</h2>
+          <span id="audit-rule-badge" style="font-size:11.5px; color:var(--ok); font-weight:700;">四舍六入五成双</span>
+        </div>
+        <div class="panel-body">
+          <div class="audit-grid" id="audit-grid"></div>
+          <div class="cal-summary" id="cal-summary">自校准核算：尚未录入校准片数据。</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Mobile Fixed Bottom Navigation Bar -->
+  <nav class="mobile-tabbar" aria-label="移动端视图切换">
+    <button type="button" class="mtab-btn active" data-mtab-btn="measure">
+      <span class="ico">◎</span>
+      <span>现场测点</span>
+    </button>
+    <button type="button" class="mtab-btn" data-mtab-btn="meta">
+      <span class="ico">⚙</span>
+      <span>表头/自校准</span>
+    </button>
+    <button type="button" class="mtab-btn" data-mtab-btn="sheet">
+      <span class="ico">▤</span>
+      <span>原始表格</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    "use strict";
+
+    const STORAGE_KEY = "coating_thickness_record_jsyp03006_v2_01um";
+
+    // ---------- Exact Rational Math & GB/T 8170-2008 Rounding (Zero Float Error) ----------
+    const SCALE_EXP = 4;
+    const SCALE_MUL = 10000n;
+
+    function parseExact(str) {
+      if (str === null || str === undefined) return null;
+      const s = String(str).trim();
+      if (!s) return null;
+      if (!/^[+-]?\d+(\.\d+)?$/.test(s)) return null;
+      const neg = s.startsWith("-");
+      const clean = s.replace(/^[+-]/, "");
+      const [intPart, fracPart = ""] = clean.split(".");
+      if (fracPart.length > 6) {
+        const num = Number(s);
+        if (!Number.isFinite(num)) return null;
+        return BigInt(Math.round(num * 10000));
+      }
+      const padded = (fracPart + "0000").slice(0, SCALE_EXP);
+      const val = BigInt(intPart) * SCALE_MUL + BigInt(padded);
+      return neg ? -val : val;
+    }
+
+    function format01(str, padEnabled) {
+      const s = String(str ?? "").trim();
+      if (!s || !padEnabled) return s;
+      if (/^\d+$/.test(s)) return s + ".0";
+      if (/^\d+\.$/.test(s)) return s + "0";
+      return s;
+    }
+
+    function roundRationalMean(scaledValues, decimals, mode = "gbt8170") {
+      const n = BigInt(scaledValues.length);
+      if (n === 0n) return null;
+      let sum = 0n;
+      for (const v of scaledValues) sum += v;
+
+      const neg = sum < 0n;
+      const absSum = neg ? -sum : sum;
+
+      const exactInt = (absSum * 10000n) / (n * SCALE_MUL);
+      const exactRem = (absSum * 10000n) % (n * SCALE_MUL);
+      const exactWhole = exactInt / 10000n;
+      const exactFrac = String(exactInt % 10000n).padStart(4, "0").replace(/0+$/, "");
+      const exactStr = (neg ? "-" : "") + exactWhole.toString() + (exactFrac ? "." + exactFrac : "") + (exactRem > 0n ? "…" : "");
+
+      const powDec = 10n ** BigInt(decimals);
+      const num = absSum * powDec;
+      const den = n * SCALE_MUL;
+
+      const q = num / den;
+      const r = num % den;
+      const twoR = r * 2n;
+
+      let rounded = q;
+      let ruleNote = "";
+      if (r === 0n) {
+        ruleNote = "整除，无需修约";
+      } else if (twoR < den) {
+        rounded = q;
+        ruleNote = "拟舍弃首位 < 5，舍去";
+      } else if (twoR > den) {
+        rounded = q + 1n;
+        ruleNote = "拟舍弃部分 > 5（含 5 后非零），进一";
+      } else {
+        if (mode === "gbt8170") {
+          if (q % 2n === 0n) {
+            rounded = q;
+            ruleNote = "拟舍弃恰为 5，前位为偶数 → 舍去（五成双）";
+          } else {
+            rounded = q + 1n;
+            ruleNote = "拟舍弃恰为 5，前位为奇数 → 进一（五成双）";
+          }
+        } else {
+          rounded = q + 1n;
+          ruleNote = "拟舍弃恰为 5 → 四舍五入进一";
+        }
+      }
+
+      let text;
+      if (decimals === 0) {
+        text = (neg && rounded > 0n ? "-" : "") + rounded.toString();
+      } else {
+        const s = rounded.toString().padStart(decimals + 1, "0");
+        text = (neg && rounded > 0n ? "-" : "") + s.slice(0, -decimals) + "." + s.slice(-decimals);
+      }
+      return { text, value: Number(text), exactStr, ruleNote, roundedBig: neg ? -rounded : rounded };
+    }
+
+    // ---------- State ----------
+    function makeEmptyGroup(idx) {
+      return {
+        name: idx === 0 ? "10# 槽钢比对样品" : "",
+        points: [["", "", ""], ["", "", ""], ["", "", ""]]
+      };
+    }
+
+    function defaultState() {
+      const today = new Date();
+      const iso = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+      return {
+        settings: { rounding: "gbt8170", avgDec: 1, resultBasis: "raw", calTol: "3pct1", pad01: true },
+        meta: {
+          pageCur: "1", pageTot: "1", recNo: "",
+          org: "宁波市交通建设工程试验检测中心有限公司",
+          ctrl: "NJSJ-JL37-SGJGJC001-2026",
+          sampleName: "", coatType: "", sampleNo: "", spec: "", sampleDesc: "",
+          stdJts: true, stdGbt: true,
+          date: iso, temp: "",
+          eqGauge: true, eqGaugeNo: "", eqShim: true, eqShimNo: "", eqRuler: false, eqRulerNo: "",
+          remark: "",
+          sigTester: "", sigRecorder: "", sigReviewer: "", sigDate: iso
+        },
+        cal: [
+          { nom: "100.0", vals: ["", "", "", "", ""] },
+          { nom: "300.0", vals: ["", "", "", "", ""] }
+        ],
+        calJudgeManual: null,
+        groups: [makeEmptyGroup(0), makeEmptyGroup(1)]
+      };
+    }
+
+    let state = loadState();
+    let active = { g: 0, p: 0, pos: 0 };
+    let useBuiltinKeypad = true;
+    let overwriteNextKey = false; // First digit tap on an already-filled slot replaces it cleanly
+
+    // Self-calibration mobile keypad focus state
+    let activeCal = { r: 0, f: "t0" }; // f: 'nom' | 't0'..'t4'
+    let useCalBuiltinKeypad = true;
+    let calOverwriteNextKey = false;
+    const CAL_ORDER = [
+      { r: 0, f: "t0" }, { r: 0, f: "t1" }, { r: 0, f: "t2" }, { r: 0, f: "t3" }, { r: 0, f: "t4" },
+      { r: 1, f: "t0" }, { r: 1, f: "t1" }, { r: 1, f: "t2" }, { r: 1, f: "t3" }, { r: 1, f: "t4" }
+    ];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const def = defaultState();
+        return {
+          ...def,
+          ...parsed,
+          settings: { ...def.settings, ...(parsed.settings || {}) },
+          meta: { ...def.meta, ...(parsed.meta || {}) },
+          cal: Array.isArray(parsed.cal) && parsed.cal.length === 2 ? parsed.cal : def.cal,
+          groups: Array.isArray(parsed.groups) && parsed.groups.length >= 1 ? parsed.groups : def.groups
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    const isMobileView = () => window.matchMedia("(max-width: 960px)").matches;
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function getSpecMin() {
+      const s = (state.meta.spec || "").trim();
+      const m = s.match(/(\d+(?:\.\d+)?)/);
+      return m ? parseFloat(m[1]) : null;
+    }
+
+    // ---------- Official Table Dynamic Rows ----------
+    function renderGroupsTable() {
+      const tbody = document.getElementById("groups-tbody");
+      tbody.innerHTML = "";
+      state.groups.forEach((grp, gIdx) => {
+        for (let pIdx = 0; pIdx < 3; pIdx++) {
+          const tr = document.createElement("tr");
+          if (pIdx === 0) {
+            const tdPart = document.createElement("td");
+            tdPart.rowSpan = 3;
+            tdPart.className = "part-cell";
+            tdPart.innerHTML = `
+              <textarea class="part-textarea" data-part-g="${gIdx}" placeholder="构件/部位 ${gIdx + 1}">${escapeHtml(grp.name)}</textarea>
+              <div><span class="part-badge ${active.g === gIdx ? "is-active" : ""}" data-select-g="${gIdx}">联动构件 ${gIdx + 1}</span></div>
+            `;
+            tr.appendChild(tdPart);
+          }
+
+          const tdPt = document.createElement("td");
+          tdPt.className = `point-lbl ${active.g === gIdx && active.p === pIdx ? "active-pt" : ""}`;
+          tdPt.textContent = `测点 ${pIdx + 1}`;
+          tdPt.dataset.ptG = gIdx;
+          tdPt.dataset.ptP = pIdx;
+          tr.appendChild(tdPt);
+
+          for (let pos = 0; pos < 3; pos++) {
+            const tdPos = document.createElement("td");
+            tdPos.dataset.cell = `${gIdx}-${pIdx}-${pos}`;
+            const inp = document.createElement("input");
+            inp.className = "num-input";
+            inp.inputMode = "decimal";
+            inp.placeholder = "0.0";
+            inp.value = grp.points[pIdx][pos] ?? "";
+            inp.dataset.g = gIdx;
+            inp.dataset.p = pIdx;
+            inp.dataset.pos = pos;
+            inp.setAttribute("aria-label", `构件${gIdx+1} 测点${pIdx+1} 位置${pos+1}`);
+            tdPos.appendChild(inp);
+            tr.appendChild(tdPos);
+          }
+
+          const tdAvg = document.createElement("td");
+          tdAvg.className = "calc-cell empty";
+          tdAvg.id = `pt-avg-${gIdx}-${pIdx}`;
+          tdAvg.textContent = "—";
+          tr.appendChild(tdAvg);
+
+          if (pIdx === 0) {
+            const tdRes = document.createElement("td");
+            tdRes.rowSpan = 3;
+            tdRes.className = "result-cell empty";
+            tdRes.id = `grp-res-${gIdx}`;
+            tdRes.innerHTML = "—";
+            tr.appendChild(tdRes);
+          }
+          tbody.appendChild(tr);
+        }
+      });
+
+      bindGroupTableEvents();
+      renderGroupTabs();
+      recomputeAll();
+    }
+
+    function bindGroupTableEvents() {
+      const tbody = document.getElementById("groups-tbody");
+      tbody.querySelectorAll(".part-textarea").forEach((ta) => {
+        ta.addEventListener("input", (e) => {
+          const g = Number(e.target.dataset.partG);
+          state.groups[g].name = e.target.value;
+          saveState();
+          renderGroupTabs();
+          updateSpecimenSvg();
+        });
+        ta.addEventListener("focus", (e) => setActive(Number(e.target.dataset.partG), active.p, active.pos, false));
+      });
+
+      tbody.querySelectorAll("[data-select-g]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setActive(Number(btn.dataset.selectG), 0, 0, !isMobileView());
+          if (isMobileView()) switchMobileTab("measure");
+        });
+      });
+
+      tbody.querySelectorAll(".point-lbl").forEach((td) => {
+        td.addEventListener("click", () => setActive(Number(td.dataset.ptG), Number(td.dataset.ptP), 0, !isMobileView()));
+      });
+
+      tbody.querySelectorAll("input.num-input").forEach((inp) => {
+        inp.addEventListener("focus", () => {
+          setActive(Number(inp.dataset.g), Number(inp.dataset.p), Number(inp.dataset.pos), false);
+        });
+        inp.addEventListener("input", () => {
+          const g = Number(inp.dataset.g), p = Number(inp.dataset.p), pos = Number(inp.dataset.pos);
+          state.groups[g].points[p][pos] = inp.value;
+          saveState();
+          recomputeAll();
+        });
+        inp.addEventListener("blur", () => {
+          const g = Number(inp.dataset.g), p = Number(inp.dataset.p), pos = Number(inp.dataset.pos);
+          const norm = format01(inp.value, state.settings.pad01);
+          if (norm !== inp.value) {
+            inp.value = norm;
+            state.groups[g].points[p][pos] = norm;
+            saveState();
+            recomputeAll();
+          }
+        });
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") { e.preventDefault(); advanceFocus(1, true); }
+          else if (e.key === "ArrowRight" && inp.selectionStart === inp.value.length) advanceFocus(1, true);
+          else if (e.key === "ArrowLeft" && inp.selectionStart === 0) advanceFocus(-1, true);
+          else if (e.key === "ArrowDown") { e.preventDefault(); moveVertical(1); }
+          else if (e.key === "ArrowUp") { e.preventDefault(); moveVertical(-1); }
+        });
+      });
+    }
+
+    function commitActiveFormat() {
+      const cur = state.groups[active.g]?.points[active.p]?.[active.pos] ?? "";
+      const norm = format01(cur, state.settings.pad01);
+      if (norm !== cur) {
+        state.groups[active.g].points[active.p][active.pos] = norm;
+        const cellInp = document.querySelector(`#groups-tbody input[data-g="${active.g}"][data-p="${active.p}"][data-pos="${active.pos}"]`);
+        if (cellInp) cellInp.value = norm;
+        saveState();
+      }
+    }
+
+    function advanceFocus(delta, focusTableCell = !isMobileView()) {
+      commitActiveFormat();
+      let flat = active.p * 3 + active.pos + delta;
+      let g = active.g;
+      if (flat >= 9) {
+        if (g + 1 < state.groups.length) { g++; flat = 0; }
+        else flat = 8;
+      } else if (flat < 0) {
+        if (g > 0) { g--; flat = 8; }
+        else flat = 0;
+      }
+      setActive(g, Math.floor(flat / 3), flat % 3, focusTableCell);
+    }
+
+    function moveVertical(delta) {
+      commitActiveFormat();
+      let row = active.g * 3 + active.p + delta;
+      row = Math.max(0, Math.min(state.groups.length * 3 - 1, row));
+      setActive(Math.floor(row / 3), row % 3, active.pos, true);
+    }
+
+    function setActive(g, p, pos, focusTableCell = false) {
+      if (g < 0 || g >= state.groups.length) g = 0;
+      active = { g, p, pos };
+      overwriteNextKey = (state.groups[g].points[p][pos] || "").trim().length > 0;
+
+      document.querySelectorAll("#groups-tbody td.active-cell").forEach((el) => el.classList.remove("active-cell"));
+      document.querySelectorAll("#groups-tbody .point-lbl.active-pt").forEach((el) => el.classList.remove("active-pt"));
+      document.querySelectorAll("#groups-tbody .part-badge").forEach((el) => {
+        el.classList.toggle("is-active", Number(el.dataset.selectG) === g);
+      });
+
+      const cell = document.querySelector(`#groups-tbody td[data-cell="${g}-${p}-${pos}"]`);
+      if (cell) {
+        cell.classList.add("active-cell");
+        if (focusTableCell) {
+          const inp = cell.querySelector("input");
+          if (inp && document.activeElement !== inp) { inp.focus(); inp.select(); }
+        }
+      }
+      const ptLbl = document.querySelector(`#groups-tbody .point-lbl[data-pt-g="${g}"][data-pt-p="${p}"]`);
+      if (ptLbl) ptLbl.classList.add("active-pt");
+
+      renderGroupTabs();
+      recomputeAll();
+    }
+
+    // ---------- Calculations ----------
+    function computeGroup(gIdx) {
+      const grp = state.groups[gIdx];
+      const { rounding, avgDec, resultBasis } = state.settings;
+      const pointStats = [];
+      const allRawScaled = [];
+      const roundedPointMeansScaled = [];
+
+      for (let p = 0; p < 3; p++) {
+        const vals = [];
+        for (let pos = 0; pos < 3; pos++) {
+          const v = parseExact(grp.points[p][pos]);
+          if (v !== null) { vals.push(v); allRawScaled.push(v); }
+        }
+        const stat = vals.length > 0 ? roundRationalMean(vals, avgDec, rounding) : null;
+        pointStats.push({ count: vals.length, stat });
+        if (stat) {
+          const factor = 10n ** BigInt(SCALE_EXP - avgDec);
+          roundedPointMeansScaled.push(stat.roundedBig * factor);
+        }
+      }
+
+      let finalRes = null;
+      if (resultBasis === "raw" && allRawScaled.length > 0) {
+        finalRes = roundRationalMean(allRawScaled, 0, rounding);
+      } else if (resultBasis === "pointAvg" && roundedPointMeansScaled.length > 0) {
+        finalRes = roundRationalMean(roundedPointMeansScaled, 0, rounding);
+      }
+      return { pointStats, allCount: allRawScaled.length, finalRes };
+    }
+
+    function computeCalibration() {
+      const { rounding, avgDec, calTol } = state.settings;
+      const rows = [];
+      let allMeasuredOk = true, anyMeasured = false;
+
+      for (let r = 0; r < 2; r++) {
+        const row = state.cal[r];
+        const nom = parseExact(row.nom);
+        const vals = row.vals.map(parseExact).filter((v) => v !== null);
+        const stat = vals.length > 0 ? roundRationalMean(vals, avgDec, rounding) : null;
+        let pass = null, diff = null, tol = null;
+        if (nom !== null && stat !== null) {
+          anyMeasured = true;
+          const nomNum = Number(nom) / 10000;
+          diff = stat.value - nomNum;
+          if (calTol === "3pct1") tol = nomNum * 0.03 + 1.0;
+          else if (calTol === "2pct1") tol = nomNum * 0.02 + 1.0;
+          else if (calTol === "1pct1") tol = nomNum * 0.01 + 1.0;
+          else tol = nomNum * 0.05;
+          pass = Math.abs(diff) <= tol + 1e-9;
+          if (!pass) allMeasuredOk = false;
+        }
+        rows.push({ nom: row.nom, count: vals.length, stat, diff, tol, pass });
+      }
+      return { rows, anyMeasured, autoPass: anyMeasured ? allMeasuredOk : null };
+    }
+
+    function recomputeAll() {
+      const specMin = getSpecMin();
+
+      // 1. Calibration (official table + mobile cards)
+      const calRes = computeCalibration();
+      calRes.rows.forEach((row, rIdx) => {
+        const el = document.getElementById(`cal-avg-${rIdx}`);
+        const mAvg = document.getElementById(`mcal-avg-${rIdx}`);
+        const mStat = document.getElementById(`mcal-stat-${rIdx}`);
+        if (!row.stat) {
+          el.className = "calc-cell empty"; el.innerHTML = "—";
+          if (mAvg) mAvg.textContent = "均值 —";
+          if (mStat) mStat.innerHTML = "<span>输入 5 次 0.1μm 实测值</span>";
+        } else {
+          el.className = "calc-cell";
+          const dTxt = row.pass === null ? "" : `Δ${row.diff >= 0 ? "+" : ""}${row.diff.toFixed(1)}`;
+          el.innerHTML = `${row.stat.text}${row.pass === null ? "" : `<span class="cal-hint ${row.pass ? "pass" : "fail"}">${dTxt} (${row.pass ? "合格" : "超差"})</span>`}`;
+          if (mAvg) mAvg.textContent = `均值 ${row.stat.text} μm`;
+          if (mStat) {
+            mStat.innerHTML = row.pass === null
+              ? `<span>已测 ${row.count}/5 · 原值 ${row.stat.exactStr}</span>`
+              : `<span>已测 ${row.count}/5 · ${dTxt} μm (允差 ±${row.tol.toFixed(1)})</span><strong style="color:${row.pass ? "var(--ok)" : "var(--signal)"}">${row.pass ? "符合" : "超差"}</strong>`;
+          }
+        }
+      });
+
+      const isOk = state.calJudgeManual === "ok" || (state.calJudgeManual === null && calRes.autoPass === true);
+      const isNg = state.calJudgeManual === "ng" || (state.calJudgeManual === null && calRes.autoPass === false);
+      ["cal-judge-ok", "m-cal-ok"].forEach((id) => { const el = document.getElementById(id); if (el) el.checked = isOk; });
+      ["cal-judge-ng", "m-cal-ng"].forEach((id) => { const el = document.getElementById(id); if (el) el.checked = isNg; });
+
+      const msgEl = document.getElementById("cal-auto-msg");
+      const mBadge = document.getElementById("mcal-badge");
+      if (!calRes.anyMeasured) {
+        msgEl.className = "cal-hint"; msgEl.textContent = "待输入";
+        if (mBadge) { mBadge.textContent = "待输入"; mBadge.style.color = "var(--steel)"; }
+      } else {
+        msgEl.className = `cal-hint ${calRes.autoPass ? "pass" : "fail"}`;
+        msgEl.textContent = calRes.autoPass ? "自动:符合" : "自动:超差";
+        if (mBadge) { mBadge.textContent = calRes.autoPass ? "自校准合格 ✓" : "存在超差 ✗"; mBadge.style.color = calRes.autoPass ? "var(--ok)" : "var(--signal)"; }
+      }
+
+      // 2. Groups
+      state.groups.forEach((grp, gIdx) => {
+        const res = computeGroup(gIdx);
+        for (let p = 0; p < 3; p++) {
+          for (let pos = 0; pos < 3; pos++) {
+            const td = document.querySelector(`#groups-tbody td[data-cell="${gIdx}-${p}-${pos}"]`);
+            if (!td) continue;
+            const v = parseExact(grp.points[p][pos]);
+            td.classList.toggle("has-value", v !== null);
+            td.classList.toggle("warn-cell", v !== null && specMin !== null && (Number(v) / 10000) < specMin);
+          }
+          const avgCell = document.getElementById(`pt-avg-${gIdx}-${p}`);
+          const ps = res.pointStats[p];
+          if (ps.stat) {
+            avgCell.className = "calc-cell";
+            avgCell.textContent = ps.stat.text;
+            avgCell.title = `精确均值 ${ps.stat.exactStr} → ${ps.stat.ruleNote}`;
+          } else {
+            avgCell.className = "calc-cell empty";
+            avgCell.textContent = "—";
+          }
+        }
+        const resCell = document.getElementById(`grp-res-${gIdx}`);
+        if (res.finalRes) {
+          const isFail = specMin !== null && res.finalRes.value < specMin;
+          resCell.className = `result-cell ${isFail ? "fail" : ""}`;
+          resCell.innerHTML = `${res.finalRes.text}<span class="result-sub">修约至个位 (${res.allCount}/9)</span>`;
+        } else {
+          resCell.className = "result-cell empty";
+          resCell.innerHTML = "—";
+        }
+      });
+
+      updateSpecimenSvg();
+      updatePointChips();
+      updateLiveMonitor();
+      updateAuditPanel();
+      updateCalMonitor();
+    }
+
+    // ---------- Interactive Console Updates ----------
+    function renderGroupTabs() {
+      const wrap = document.getElementById("group-tabs");
+      wrap.innerHTML = "";
+      state.groups.forEach((grp, gIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `gtab ${active.g === gIdx ? "active" : ""}`;
+        const rawName = grp.name.trim();
+        const label = rawName ? (rawName.length > 9 ? rawName.slice(0, 8) + "…" : rawName) : `构件 ${gIdx + 1}`;
+        const filled = grp.points.flat().filter((v) => parseExact(v) !== null).length;
+        btn.textContent = `${gIdx + 1}.${label}(${filled}/9)`;
+        btn.addEventListener("click", () => setActive(gIdx, 0, 0, !isMobileView()));
+        wrap.appendChild(btn);
+      });
+      const addBtn = document.createElement("button");
+      addBtn.type = "button";
+      addBtn.className = "gtab-add";
+      addBtn.textContent = "+";
+      addBtn.title = "增加新构件测区";
+      addBtn.addEventListener("click", () => {
+        state.groups.push(makeEmptyGroup(state.groups.length));
+        saveState();
+        renderGroupsTable();
+        setActive(state.groups.length - 1, 0, 0, !isMobileView());
+        showToast(`已新增构件测区 ${state.groups.length}`);
+      });
+      wrap.appendChild(addBtn);
+    }
+
+    const POINT_ZONES = [
+      { x: 108, y: 60, w: 132, h: 134 },
+      { x: 254, y: 60, w: 132, h: 134 },
+      { x: 400, y: 60, w: 132, h: 134 }
+    ];
+    const SUB_OFFSETS = [
+      { dx: 30, dy: 84 },
+      { dx: 66, dy: 84 },
+      { dx: 102, dy: 84 }
+    ];
+
+    function updateSpecimenSvg() {
+      const layer = document.getElementById("svg-points-layer");
+      const grp = state.groups[active.g];
+      if (!grp) return;
+      const computed = computeGroup(active.g);
+      const specMin = getSpecMin();
+
+      const rawCode = (state.meta.sampleNo || `10#槽钢-${active.g + 1}`).trim();
+      const shortCode = rawCode.length > 10 ? rawCode.slice(0, 10) : rawCode;
+      document.getElementById("svg-sample-no").textContent = shortCode;
+      document.getElementById("progress-pill").textContent = `构件${active.g + 1} · 已测 ${computed.allCount}/9`;
+
+      let html = "";
+      POINT_ZONES.forEach((z, pIdx) => {
+        const isPtActive = active.p === pIdx;
+        const avgText = computed.pointStats[pIdx].stat ? `均 ${computed.pointStats[pIdx].stat.text}` : "待测";
+        html += `
+          <g class="pt-zone" data-svg-p="${pIdx}">
+            <rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="12"
+              fill="${isPtActive ? "rgba(255,255,255,0.97)" : "rgba(255,255,255,0.84)"}"
+              stroke="${isPtActive ? "#C9382B" : "#1A2B36"}"
+              stroke-width="${isPtActive ? 3 : 2}"
+              stroke-dasharray="${isPtActive ? "none" : "6 4"}"/>
+            <text x="${z.x + 10}" y="${z.y + 23}" font-size="13.5" font-weight="700" fill="${isPtActive ? "#C9382B" : "#1A2B36"}">测点 ${pIdx + 1}</text>
+            <text x="${z.x + z.w - 9}" y="${z.y + 23}" font-size="11.5" font-family="Consolas, monospace" font-weight="700" text-anchor="end" fill="#2C5364">${avgText}</text>
+        `;
+
+        SUB_OFFSETS.forEach((off, posIdx) => {
+          const cx = z.x + off.dx, cy = z.y + off.dy;
+          const rawStr = (grp.points[pIdx][posIdx] || "").trim();
+          const parsed = parseExact(rawStr);
+          const isAct = isPtActive && active.pos === posIdx;
+          const isBelow = parsed !== null && specMin !== null && (Number(parsed) / 10000) < specMin;
+
+          let fill = "#FFFFFF", stroke = "#1A2B36", textFill = "#1A2B36", dash = "3 2";
+          if (isAct) { fill = "#C9382B"; stroke = "#7D1A12"; textFill = "#FFFFFF"; dash = "none"; }
+          else if (parsed !== null) {
+            fill = isBelow ? "#FCECEB" : "#1D7A4C";
+            stroke = isBelow ? "#C9382B" : "#135533";
+            textFill = isBelow ? "#C9382B" : "#FFFFFF";
+            dash = "none";
+          }
+
+          html += `
+            <g class="pos-node" data-svg-p="${pIdx}" data-svg-pos="${posIdx}">
+              <circle class="ring" cx="${cx}" cy="${cy}" r="${isAct ? 16 : 14}"
+                fill="${fill}" stroke="${stroke}" stroke-width="${isAct ? 2.5 : 2}" stroke-dasharray="${dash}"/>
+              <text x="${cx}" y="${cy + 4.5}" font-size="12" font-family="Consolas, monospace" font-weight="700" text-anchor="middle" fill="${textFill}">${posIdx + 1}</text>
+              <text x="${cx}" y="${cy + 31}" font-size="11" font-family="Consolas, monospace" font-weight="${parsed !== null ? "700" : "400"}" text-anchor="middle" fill="${isBelow ? "#C9382B" : "#1A2B36"}">${parsed !== null ? escapeHtml(rawStr) : "--"}</text>
+            </g>
+          `;
+        });
+        html += `</g>`;
+      });
+
+      layer.innerHTML = html;
+
+      const z = POINT_ZONES[active.p], off = SUB_OFFSETS[active.pos];
+      document.getElementById("svg-probe").setAttribute("transform", `translate(${z.x + off.dx}, ${z.y + off.dy - 17})`);
+
+      layer.querySelectorAll(".pos-node").forEach((node) => {
+        node.addEventListener("click", (e) => {
+          e.stopPropagation();
+          commitActiveFormat();
+          setActive(active.g, Number(node.dataset.svgP), Number(node.dataset.svgPos), !isMobileView());
+        });
+      });
+      layer.querySelectorAll(".pt-zone").forEach((zone) => {
+        zone.addEventListener("click", () => {
+          commitActiveFormat();
+          setActive(active.g, Number(zone.dataset.svgP), 0, !isMobileView());
+        });
+      });
+    }
+
+    function updatePointChips() {
+      const wrap = document.getElementById("point-chips");
+      const grp = state.groups[active.g];
+      if (!grp) return;
+      const computed = computeGroup(active.g);
+      const ptAvg = computed.pointStats[active.p].stat;
+      const grpRes = computed.finalRes;
+
+      let html = "";
+      for (let pos = 0; pos < 3; pos++) {
+        const val = (grp.points[active.p][pos] || "").trim();
+        const isAct = active.pos === pos;
+        const isFilled = parseExact(val) !== null;
+        html += `
+          <div class="pchip ${isAct ? "active" : ""} ${isFilled ? "filled" : ""}" data-chip-pos="${pos}">
+            <span class="pchip-lbl">位置 ${pos + 1}</span>
+            <span class="pchip-val">${val || "—"}</span>
+          </div>`;
+      }
+      html += `
+        <div class="pchip summary">
+          <span class="pchip-lbl">测点${active.p + 1}均</span>
+          <span class="pchip-val">${ptAvg ? ptAvg.text : "—"}</span>
+        </div>
+        <div class="pchip result-chip">
+          <span class="pchip-lbl">修约结果</span>
+          <span class="pchip-val">${grpRes ? grpRes.text : "—"}</span>
+        </div>`;
+      wrap.innerHTML = html;
+
+      wrap.querySelectorAll("[data-chip-pos]").forEach((el) => {
+        el.addEventListener("click", () => {
+          commitActiveFormat();
+          setActive(active.g, active.p, Number(el.dataset.chipPos), !isMobileView());
+        });
+      });
+    }
+
+    function updateLiveMonitor() {
+      const grp = state.groups[active.g];
+      if (!grp) return;
+      const valStr = (grp.points[active.p][active.pos] || "").trim();
+      const parsed = parseExact(valStr);
+      const grpName = grp.name.trim() || `构件 ${active.g + 1}`;
+
+      document.getElementById("focus-coord").textContent = `G${active.g + 1} · 测点${active.p + 1}-位${active.pos + 1}`;
+      document.getElementById("lcd-meta").textContent = `Fe 0.1μm · P${active.p + 1}-${active.pos + 1}`;
+      document.getElementById("lcd-num").textContent = valStr || "---.-";
+      document.getElementById("focus-loc").textContent = `${grpName} · 测点 ${active.p + 1} · 位置 ${active.pos + 1}`;
+
+      const spoken = document.getElementById("spoken-cue");
+      if (parsed !== null) {
+        spoken.textContent = `口述核对：“测点 ${active.p + 1} 位置 ${active.pos + 1}，${valStr} 微米”`;
+      } else {
+        spoken.textContent = "待录入：实测后对镜头报数并点击下方数字键盘输入";
+      }
+
+      const qInp = document.getElementById("quick-num");
+      if (document.activeElement !== qInp) qInp.value = valStr;
+      // On mobile using built-in keypad, prevent system virtual keyboard from popping over the schematic
+      qInp.readOnly = isMobileView() && useBuiltinKeypad;
+    }
+
+    function updateAuditPanel() {
+      document.getElementById("audit-rule-badge").textContent =
+        state.settings.rounding === "gbt8170" ? "GB/T 8170 四舍六入五成双" : "常规四舍五入";
+
+      const res = computeGroup(active.g);
+      const grid = document.getElementById("audit-grid");
+      let html = "";
+      res.pointStats.forEach((ps, pIdx) => {
+        if (!ps.stat) {
+          html += `<div class="audit-row"><span>测点 ${pIdx + 1} 平均值</span><span style="color:var(--muted)">待输入 (0/3)</span></div>`;
+        } else {
+          html += `
+            <div class="audit-row">
+              <div>
+                <strong>测点 ${pIdx + 1} 平均值</strong>（已测 ${ps.count}/3）
+                <div class="audit-rule">原值 ${ps.stat.exactStr} → ${ps.stat.ruleNote}</div>
+              </div>
+              <div class="audit-val">${ps.stat.text} μm</div>
+            </div>`;
+        }
+      });
+
+      if (res.finalRes) {
+        const basisLabel = state.settings.resultBasis === "raw" ? `全部 ${res.allCount} 个实测值均算` : "各测点修约均值再均算";
+        html += `
+          <div class="audit-row final">
+            <div>
+              <strong>构件 ${active.g + 1} 最终结果（修约至个位）</strong>
+              <div class="audit-rule">${basisLabel}：${res.finalRes.exactStr} → ${res.finalRes.ruleNote}</div>
+            </div>
+            <div class="audit-val" style="font-size:18px; color:var(--ok);">${res.finalRes.text} μm</div>
+          </div>`;
+      } else {
+        html += `<div class="audit-row final"><span>构件 ${active.g + 1} 最终结果（修约至个位）</span><span style="color:var(--muted)">等待数据</span></div>`;
+      }
+      grid.innerHTML = html;
+
+      const calRes = computeCalibration();
+      const lines = calRes.rows.map((r, i) => {
+        if (!r.stat) return `校准片 ${i + 1}（${r.nom || "?"} μm）：待测`;
+        const deltaStr = r.diff !== null ? `偏差 ${r.diff >= 0 ? "+" : ""}${r.diff.toFixed(1)} μm（允差 ±${r.tol.toFixed(1)}，${r.pass ? "符合" : "超差"}）` : "";
+        return `校准片 ${i + 1}（${r.nom || "?"} μm）：均值 ${r.stat.text} μm${deltaStr ? " · " + deltaStr : ""}`;
+      });
+      document.getElementById("cal-summary").innerHTML = `<strong>自校准核算：</strong><br/>${lines.join("<br/>")}`;
+    }
+
+    // ---------- Built-In 0.1 μm Field Keypad Handler ----------
+    function writeActiveValue(newVal) {
+      state.groups[active.g].points[active.p][active.pos] = newVal;
+      const cellInp = document.querySelector(`#groups-tbody input[data-g="${active.g}"][data-p="${active.p}"][data-pos="${active.pos}"]`);
+      if (cellInp) cellInp.value = newVal;
+      const qInp = document.getElementById("quick-num");
+      if (qInp) qInp.value = newVal;
+      saveState();
+      recomputeAll();
+    }
+
+    function handleKeypad(key) {
+      if (navigator.vibrate) { try { navigator.vibrate(10); } catch {} }
+      let cur = (state.groups[active.g].points[active.p][active.pos] || "").trim();
+
+      if (key === "next") {
+        advanceFocus(1, false);
+        return;
+      }
+      if (key === "prev") {
+        advanceFocus(-1, false);
+        return;
+      }
+      if (key === "clr") {
+        overwriteNextKey = false;
+        writeActiveValue("");
+        return;
+      }
+      if (key === "back") {
+        overwriteNextKey = false;
+        writeActiveValue(cur.slice(0, -1));
+        return;
+      }
+
+      if (overwriteNextKey) {
+        cur = "";
+        overwriteNextKey = false;
+      }
+
+      if (key === ".") {
+        if (cur.includes(".")) return;
+        cur = cur === "" ? "0." : cur + ".";
+      } else {
+        // Limit to 1 decimal place on 0.1 μm keypad (prevents accidental double taps)
+        const parts = cur.split(".");
+        if (parts.length === 2 && parts[1].length >= 1) return;
+        if (parts[0].length >= 4 && parts.length === 1) return;
+        cur = cur === "0" ? key : cur + key;
+      }
+      writeActiveValue(cur);
+    }
+
+    // ---------- Built-In 0.1 μm Self-Calibration Keypad Handler ----------
+    function getCalVal(r, f) {
+      return f === "nom" ? (state.cal[r].nom || "") : (state.cal[r].vals[Number(f.slice(1))] || "");
+    }
+
+    function setCalVal(r, f, val) {
+      if (f === "nom") state.cal[r].nom = val;
+      else state.cal[r].vals[Number(f.slice(1))] = val;
+      state.calJudgeManual = null;
+      document.querySelectorAll(`[data-cal="${r}"][data-cal-field="${f}"], [data-mcal="${r}"][data-mcal-field="${f}"]`).forEach((el) => {
+        if (document.activeElement !== el || el.readOnly) el.value = val;
+      });
+      saveState();
+      recomputeAll();
+    }
+
+    function commitActiveCalFormat() {
+      const cur = getCalVal(activeCal.r, activeCal.f);
+      const norm = format01(cur, state.settings.pad01);
+      if (norm !== cur) setCalVal(activeCal.r, activeCal.f, norm);
+    }
+
+    function setActiveCal(r, f) {
+      activeCal = { r, f };
+      calOverwriteNextKey = getCalVal(r, f).trim().length > 0;
+      updateCalMonitor();
+    }
+
+    function updateCalMonitor() {
+      const card0 = document.getElementById("mcal-card-0");
+      const card1 = document.getElementById("mcal-card-1");
+      if (card0) card0.classList.toggle("active-shim", activeCal.r === 0);
+      if (card1) card1.classList.toggle("active-shim", activeCal.r === 1);
+
+      document.querySelectorAll("[data-mcal]").forEach((el) => {
+        const r = Number(el.dataset.mcal), f = el.dataset.mcalField;
+        const isAct = r === activeCal.r && f === activeCal.f;
+        const filled = parseExact(getCalVal(r, f)) !== null;
+        el.classList.toggle("active-cal-slot", isAct);
+        el.classList.toggle("filled-cal-slot", filled && f !== "nom");
+        el.readOnly = isMobileView() && useCalBuiltinKeypad;
+      });
+
+      const lbl = document.getElementById("cal-focus-label");
+      const lcd = document.getElementById("cal-lcd-num");
+      const val = getCalVal(activeCal.r, activeCal.f).trim();
+      const fieldName = activeCal.f === "nom" ? "标称厚度" : `测试 ${Number(activeCal.f.slice(1)) + 1}`;
+      if (lbl) lbl.textContent = `校准片 ${activeCal.r + 1} · ${fieldName}`;
+      if (lcd) lcd.textContent = val || "---.-";
+    }
+
+    function advanceCalFocus(delta) {
+      commitActiveCalFormat();
+      if (activeCal.f === "nom") {
+        setActiveCal(activeCal.r, "t0");
+        return;
+      }
+      const idx = CAL_ORDER.findIndex((x) => x.r === activeCal.r && x.f === activeCal.f);
+      const nextIdx = idx + delta;
+      if (nextIdx >= CAL_ORDER.length) {
+        updateCalMonitor();
+        showToast("2 组校准片已录完，可切回「现场测点」开始检测");
+        return;
+      }
+      if (nextIdx < 0) {
+        setActiveCal(0, "t0");
+        return;
+      }
+      setActiveCal(CAL_ORDER[nextIdx].r, CAL_ORDER[nextIdx].f);
+    }
+
+    function handleCalKeypad(key) {
+      if (navigator.vibrate) { try { navigator.vibrate(10); } catch {} }
+      let cur = getCalVal(activeCal.r, activeCal.f).trim();
+
+      if (key === "next") { advanceCalFocus(1); return; }
+      if (key === "prev") { advanceCalFocus(-1); return; }
+      if (key === "clr") { calOverwriteNextKey = false; setCalVal(activeCal.r, activeCal.f, ""); return; }
+      if (key === "back") { calOverwriteNextKey = false; setCalVal(activeCal.r, activeCal.f, cur.slice(0, -1)); return; }
+
+      if (calOverwriteNextKey) { cur = ""; calOverwriteNextKey = false; }
+
+      if (key === ".") {
+        if (cur.includes(".")) return;
+        cur = cur === "" ? "0." : cur + ".";
+      } else {
+        const parts = cur.split(".");
+        if (parts.length === 2 && parts[1].length >= 1) return;
+        if (parts[0].length >= 4 && parts.length === 1) return;
+        cur = cur === "0" ? key : cur + key;
+      }
+      setCalVal(activeCal.r, activeCal.f, cur);
+    }
+
+    // ---------- Sync Metadata, Calibration & Mobile Tab Switching ----------
+    function switchMobileTab(tab) {
+      commitActiveFormat();
+      commitActiveCalFormat();
+      document.body.dataset.mtab = tab;
+      document.querySelectorAll("[data-mtab-btn]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mtabBtn === tab);
+      });
+      window.scrollTo({ top: 0, behavior: "instant" });
+      if (tab === "measure") updateLiveMonitor();
+      if (tab === "meta") updateCalMonitor();
+    }
+
+    function syncAllInputsFromState() {
+      const m = state.meta;
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ""; };
+      const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
+
+      setVal("meta-page-cur", m.pageCur); setVal("meta-page-tot", m.pageTot); setVal("meta-rec-no", m.recNo);
+      setVal("meta-org", m.org); setVal("meta-ctrl", m.ctrl); setVal("meta-sample-name", m.sampleName);
+      setVal("meta-coat-type", m.coatType); setVal("meta-sample-no", m.sampleNo); setVal("meta-spec", m.spec);
+      setVal("meta-sample-desc", m.sampleDesc); setChk("std-jts", m.stdJts); setChk("std-gbt", m.stdGbt);
+      setVal("meta-date", m.date); setVal("meta-temp", m.temp);
+      setChk("eq-gauge", m.eqGauge); setVal("eq-gauge-no", m.eqGaugeNo);
+      setChk("eq-shim", m.eqShim); setVal("eq-shim-no", m.eqShimNo);
+      setChk("eq-ruler", m.eqRuler); setVal("eq-ruler-no", m.eqRulerNo);
+      setVal("meta-remark", m.remark);
+      setVal("sig-tester", m.sigTester); setVal("sig-recorder", m.sigRecorder);
+      setVal("sig-reviewer", m.sigReviewer); setVal("sig-date", m.sigDate);
+
+      document.querySelectorAll("[data-mmeta]").forEach((el) => {
+        el.value = m[el.dataset.mmeta] ?? "";
+      });
+
+      // Settings (desktop + mobile drawer)
+      ["opt-rounding", "m-opt-rounding"].forEach((id) => setVal(id, state.settings.rounding));
+      ["opt-avg-dec", "m-opt-avg-dec"].forEach((id) => setVal(id, String(state.settings.avgDec)));
+      ["opt-result-basis", "m-opt-result-basis"].forEach((id) => setVal(id, state.settings.resultBasis));
+      ["opt-cal-tol", "m-opt-cal-tol"].forEach((id) => setVal(id, state.settings.calTol));
+      ["opt-pad-01", "m-opt-pad-01"].forEach((id) => setChk(id, state.settings.pad01));
+
+      // Calibration (official + mobile cards)
+      for (let r = 0; r < 2; r++) {
+        document.querySelectorAll(`[data-cal="${r}"][data-cal-field="nom"], [data-mcal="${r}"][data-mcal-field="nom"]`).forEach((el) => el.value = state.cal[r].nom);
+        for (let k = 0; k < 5; k++) {
+          document.querySelectorAll(`[data-cal="${r}"][data-cal-field="t${k}"], [data-mcal="${r}"][data-mcal-field="t${k}"]`).forEach((el) => el.value = state.cal[r].vals[k]);
+        }
+      }
+    }
+
+    function openDrawer(open) {
+      document.getElementById("drawer-backdrop").classList.toggle("open", open);
+      document.getElementById("settings-drawer").classList.toggle("open", open);
+    }
+
+    function fillDemoData() {
+      state.meta.recNo = "JL-2026-0306";
+      state.meta.sampleName = "10# 热轧普通槽钢（长 500mm）";
+      state.meta.coatType = "防腐色漆涂层";
+      state.meta.sampleNo = "BM-2026-01";
+      state.meta.spec = "≥200";
+      state.meta.sampleDesc = "封条完好，涂层平整无起皮磕碰";
+      state.meta.temp = "21.5";
+      state.meta.eqGaugeNo = "CH012";
+      state.meta.eqShimNo = "JZ008";
+      state.cal = [
+        { nom: "100.0", vals: ["100.1", "100.4", "99.8", "100.2", "100.0"] },
+        { nom: "300.0", vals: ["300.6", "299.4", "300.2", "300.8", "300.0"] }
+      ];
+      state.calJudgeManual = null;
+      state.groups = [
+        {
+          name: "10# 槽钢比对样品",
+          points: [
+            ["214.3", "216.2", "215.1"],
+            ["212.4", "217.8", "215.1"],
+            ["216.2", "217.1", "216.3"]
+          ]
+        },
+        {
+          name: "复测示例（204.5）",
+          points: [
+            ["204.4", "204.5", "204.6"],
+            ["204.6", "204.4", "204.5"],
+            ["204.3", "204.7", "204.5"]
+          ]
+        }
+      ];
+      saveState();
+      syncAllInputsFromState();
+      renderGroupsTable();
+      setActive(0, 0, 0, false);
+      showToast("已填入 0.1 μm 实测示例数据（构件2演示 204.5 五成双→204）");
+    }
+
+    async function copyAnnex3() {
+      commitActiveFormat();
+      const g = active.g, grp = state.groups[g], res = computeGroup(g);
+      const lines = [
+        `附件3 比对试验结果报告表数据（${grp.name || "构件" + (g + 1)}）`,
+        `测点\t位置1\t位置2\t位置3\t平均值\t结果(μm)`
+      ];
+      for (let p = 0; p < 3; p++) {
+        const avg = res.pointStats[p].stat ? res.pointStats[p].stat.text : "-";
+        const tail = p === 0 ? (res.finalRes ? res.finalRes.text : "-") : "";
+        lines.push(`测点${p + 1}\t${grp.points[p][0] || "-"}\t${grp.points[p][1] || "-"}\t${grp.points[p][2] || "-"}\t${avg}\t${tail}`);
+      }
+      try {
+        await navigator.clipboard.writeText(lines.join("\n"));
+        showToast(`已复制构件 ${g + 1} 数据（可粘贴到微信 / Excel / Word）`);
+      } catch {
+        showToast("剪贴板受限，请使用导出 JSON 或打印");
+      }
+    }
+
+    function exportJson() {
+      commitActiveFormat();
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `涂层厚度原始记录_${state.meta.sampleNo || state.meta.date || "record"}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("已导出 JSON 备份文件");
+    }
+
+    function clearReadings() {
+      if (!confirm("确定清空所有自校准实测值与测点厚度数值？（表头机构与依据保留）")) return;
+      state.cal.forEach((c) => { c.vals = ["", "", "", "", ""]; });
+      state.calJudgeManual = null;
+      state.groups.forEach((g) => { g.points = [["","",""],["","",""],["","",""]]; });
+      saveState();
+      syncAllInputsFromState();
+      renderGroupsTable();
+      setActive(0, 0, 0, false);
+      showToast("已清空全部实测数值");
+    }
+
+    function bindStaticEvents() {
+      // Mobile bottom tabs
+      document.querySelectorAll("[data-mtab-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => switchMobileTab(btn.dataset.mtabBtn));
+      });
+
+      // Mobile drawer
+      document.getElementById("mbtn-settings").addEventListener("click", () => openDrawer(true));
+      document.getElementById("btn-close-drawer").addEventListener("click", () => openDrawer(false));
+      document.getElementById("drawer-backdrop").addEventListener("click", () => openDrawer(false));
+
+      // Built-in keypad (Measure tab)
+      document.querySelectorAll("#keypad-grid .kbtn").forEach((btn) => {
+        btn.addEventListener("click", () => handleKeypad(btn.dataset.key));
+      });
+      document.getElementById("btn-kbd-mode").addEventListener("click", (e) => {
+        useBuiltinKeypad = !useBuiltinKeypad;
+        document.getElementById("keypad-grid").style.display = useBuiltinKeypad ? "grid" : "none";
+        document.getElementById("quick-entry-row").classList.toggle("mobile-hidden", useBuiltinKeypad);
+        e.target.textContent = useBuiltinKeypad ? "切换系统键盘" : "切回内置键盘";
+        const qInp = document.getElementById("quick-num");
+        qInp.readOnly = isMobileView() && useBuiltinKeypad;
+        if (!useBuiltinKeypad) { qInp.focus(); qInp.select(); }
+      });
+
+      // Built-in keypad (Self-Calibration tab)
+      document.querySelectorAll("#cal-keypad-grid .kbtn").forEach((btn) => {
+        btn.addEventListener("click", () => handleCalKeypad(btn.dataset.calkey));
+      });
+      document.getElementById("btn-cal-kbd-mode").addEventListener("click", (e) => {
+        useCalBuiltinKeypad = !useCalBuiltinKeypad;
+        document.getElementById("cal-keypad-grid").style.display = useCalBuiltinKeypad ? "grid" : "none";
+        document.getElementById("cal-focus-bar").style.display = useCalBuiltinKeypad ? "flex" : "none";
+        e.target.textContent = useCalBuiltinKeypad ? "切换系统键盘" : "切回内置键盘";
+        updateCalMonitor();
+        if (!useCalBuiltinKeypad) {
+          const actEl = document.querySelector(`[data-mcal="${activeCal.r}"][data-mcal-field="${activeCal.f}"]`);
+          if (actEl) { actEl.focus(); actEl.select(); }
+        }
+      });
+      document.querySelectorAll("[data-mcal]").forEach((el) => {
+        el.addEventListener("click", () => {
+          commitActiveCalFormat();
+          setActiveCal(Number(el.dataset.mcal), el.dataset.mcalField);
+        });
+        el.addEventListener("focus", () => {
+          setActiveCal(Number(el.dataset.mcal), el.dataset.mcalField);
+        });
+      });
+
+      // Official meta fields <-> mobile meta fields sync
+      const metaMap = [
+        ["meta-page-cur", "pageCur"], ["meta-page-tot", "pageTot"], ["meta-rec-no", "recNo"],
+        ["meta-org", "org"], ["meta-ctrl", "ctrl"], ["meta-sample-name", "sampleName"],
+        ["meta-coat-type", "coatType"], ["meta-sample-no", "sampleNo"], ["meta-spec", "spec"],
+        ["meta-sample-desc", "sampleDesc"], ["meta-date", "date"], ["meta-temp", "temp"],
+        ["eq-gauge-no", "eqGaugeNo"], ["eq-shim-no", "eqShimNo"], ["eq-ruler-no", "eqRulerNo"],
+        ["meta-remark", "remark"], ["sig-tester", "sigTester"], ["sig-recorder", "sigRecorder"],
+        ["sig-reviewer", "sigReviewer"], ["sig-date", "sigDate"]
+      ];
+      metaMap.forEach(([id, key]) => {
+        document.getElementById(id).addEventListener("input", (e) => {
+          state.meta[key] = e.target.value;
+          const mEl = document.querySelector(`[data-mmeta="${key}"]`);
+          if (mEl && document.activeElement !== mEl) mEl.value = e.target.value;
+          saveState();
+          if (key === "spec" || key === "sampleNo") recomputeAll();
+        });
+      });
+      document.querySelectorAll("[data-mmeta]").forEach((el) => {
+        el.addEventListener("input", () => {
+          const key = el.dataset.mmeta;
+          state.meta[key] = el.value;
+          const pair = metaMap.find((x) => x[1] === key);
+          if (pair) { const dEl = document.getElementById(pair[0]); if (dEl) dEl.value = el.value; }
+          saveState();
+          if (key === "spec" || key === "sampleNo") recomputeAll();
+        });
+      });
+
+      [["std-jts", "stdJts"], ["std-gbt", "stdGbt"], ["eq-gauge", "eqGauge"], ["eq-shim", "eqShim"], ["eq-ruler", "eqRuler"]].forEach(([id, key]) => {
+        document.getElementById(id).addEventListener("change", (e) => { state.meta[key] = e.target.checked; saveState(); });
+      });
+
+      // Calibration inputs (both desktop table & mobile cards)
+      const bindCalSet = (selector, attrRow, attrField) => {
+        const list = Array.from(document.querySelectorAll(selector));
+        list.forEach((inp, idx) => {
+          inp.addEventListener("input", () => {
+            const r = Number(inp.getAttribute(attrRow));
+            const f = inp.getAttribute(attrField);
+            if (f === "nom") state.cal[r].nom = inp.value;
+            else state.cal[r].vals[Number(f.slice(1))] = inp.value;
+            state.calJudgeManual = null;
+            // Mirror to twin input
+            const otherSel = attrRow === "data-cal"
+              ? `[data-mcal="${r}"][data-mcal-field="${f}"]`
+              : `[data-cal="${r}"][data-cal-field="${f}"]`;
+            const twin = document.querySelector(otherSel);
+            if (twin && document.activeElement !== twin) twin.value = inp.value;
+            saveState();
+            recomputeAll();
+          });
+          inp.addEventListener("blur", () => {
+            const norm = format01(inp.value, state.settings.pad01);
+            if (norm !== inp.value) {
+              inp.value = norm;
+              inp.dispatchEvent(new Event("input"));
+            }
+          });
+          inp.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              const next = list[idx + 1];
+              if (next) { next.focus(); next.select(); }
+              else if (!isMobileView()) setActive(0, 0, 0, true);
+            }
+          });
+        });
+      };
+      bindCalSet("[data-cal]", "data-cal", "data-cal-field");
+      bindCalSet("[data-mcal]", "data-mcal", "data-mcal-field");
+
+      ["cal-judge-ok", "m-cal-ok"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", (e) => {
+          state.calJudgeManual = e.target.checked ? "ok" : null;
+          saveState(); recomputeAll();
+        });
+      });
+      ["cal-judge-ng", "m-cal-ng"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", (e) => {
+          state.calJudgeManual = e.target.checked ? "ng" : null;
+          saveState(); recomputeAll();
+        });
+      });
+
+      // Settings sync (desktop <-> mobile drawer)
+      const bindSetting = (ids, key, isBool = false, isNum = false) => {
+        ids.forEach((id) => {
+          document.getElementById(id).addEventListener("change", (e) => {
+            const val = isBool ? e.target.checked : (isNum ? Number(e.target.value) : e.target.value);
+            state.settings[key] = val;
+            ids.forEach((oid) => {
+              const el = document.getElementById(oid);
+              if (isBool) el.checked = val; else el.value = String(val);
+            });
+            saveState(); recomputeAll();
+          });
+        });
+      };
+      bindSetting(["opt-rounding", "m-opt-rounding"], "rounding");
+      bindSetting(["opt-avg-dec", "m-opt-avg-dec"], "avgDec", false, true);
+      bindSetting(["opt-result-basis", "m-opt-result-basis"], "resultBasis");
+      bindSetting(["opt-cal-tol", "m-opt-cal-tol"], "calTol");
+      bindSetting(["opt-pad-01", "m-opt-pad-01"], "pad01", true);
+
+      // Quick input
+      const qInp = document.getElementById("quick-num");
+      qInp.addEventListener("input", () => {
+        overwriteNextKey = false;
+        writeActiveValue(qInp.value);
+      });
+      qInp.addEventListener("blur", () => {
+        commitActiveFormat();
+        recomputeAll();
+      });
+      qInp.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          advanceFocus(1, false);
+          qInp.focus(); qInp.select();
+        }
+      });
+      document.getElementById("btn-quick-next").addEventListener("click", () => {
+        advanceFocus(1, false);
+        if (!isMobileView() || !useBuiltinKeypad) { qInp.focus(); qInp.select(); }
+      });
+
+      // Group add/delete
+      document.getElementById("btn-add-group").addEventListener("click", () => {
+        state.groups.push(makeEmptyGroup(state.groups.length));
+        saveState(); renderGroupsTable();
+        setActive(state.groups.length - 1, 0, 0, !isMobileView());
+        showToast(`已新增构件测区 ${state.groups.length}`);
+      });
+      document.getElementById("btn-del-group").addEventListener("click", () => {
+        if (state.groups.length <= 1) { showToast("至少保留 1 组构件测区"); return; }
+        state.groups.pop();
+        if (active.g >= state.groups.length) active.g = state.groups.length - 1;
+        saveState(); renderGroupsTable(); setActive(active.g, 0, 0, false);
+        showToast("已删除末尾构件测区");
+      });
+
+      // Shared action buttons (desktop + mobile)
+      ["btn-demo", "mbtn-demo"].forEach((id) => document.getElementById(id).addEventListener("click", fillDemoData));
+      ["btn-copy-annex3", "mbtn-copy", "msheet-copy"].forEach((id) => document.getElementById(id).addEventListener("click", () => { openDrawer(false); copyAnnex3(); }));
+      ["btn-export", "mbtn-export"].forEach((id) => document.getElementById(id).addEventListener("click", () => { openDrawer(false); exportJson(); }));
+      ["btn-import", "mbtn-import"].forEach((id) => document.getElementById(id).addEventListener("click", () => { openDrawer(false); document.getElementById("file-import").click(); }));
+      ["btn-clear", "mbtn-clear"].forEach((id) => document.getElementById(id).addEventListener("click", () => { openDrawer(false); clearReadings(); }));
+      ["btn-print", "mbtn-print", "msheet-print"].forEach((id) => document.getElementById(id).addEventListener("click", () => { commitActiveFormat(); window.print(); }));
+
+      document.getElementById("file-import").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            state = { ...defaultState(), ...JSON.parse(reader.result) };
+            saveState(); syncAllInputsFromState(); renderGroupsTable(); setActive(0, 0, 0, false);
+            showToast("已导入原始记录数据");
+          } catch { showToast("JSON 文件格式无效"); }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("opt-print-diagram").addEventListener("change", (e) => {
+        document.body.classList.toggle("print-with-diagram", e.target.checked);
+      });
+
+      window.addEventListener("resize", () => { updateLiveMonitor(); updateCalMonitor(); });
+    }
+
+    window.__coatingCalc = { parseExact, roundRationalMean, format01 };
+
+    syncAllInputsFromState();
+    bindStaticEvents();
+    renderGroupsTable();
+    setActive(0, 0, 0, false);
+    setActiveCal(0, "t0");
+    const initTab = new URLSearchParams(location.search).get("tab");
+    if (initTab && ["measure", "meta", "sheet"].includes(initTab)) switchMobileTab(initTab);
+  })();
+  </script>
+</body>
+</html>
